@@ -95,7 +95,7 @@ section + section{border-top:1px solid var(--line)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 50% 30%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(70% 70% at 50% 30%,#000 10%,transparent 75%);opacity:.5}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 /* Venue badge: white, so the NeurIPS crescent shows in its own colours, with the text in the NeurIPS logo's grey (as on the
-   poster and the slides). A green ring (its 1 px border) in the old dot's colour, and a ping that runs three times on load
+   poster and the slides). A ring (its 1 px border; neon violet since 2026-11-30, see the last block), and a ping that runs three times on load
    (4.5 s, under the 5 s after which WCAG 2.2.2 asks for a pause control) and then rests. Reduced motion and print skip the
    ping (rules above and below). Under very large text it breaks once, after the dot, and keeps its rounded ends. */
 .badge{display:inline-flex;align-items:center;gap:8px;font:600 .78125rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 14px 3px 7px;border:1px solid var(--leaf);border-radius:18px;background:#fff;color:#323539;max-width:100%;line-height:1.25;
@@ -1251,6 +1251,18 @@ a.src{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentC
 /* names keep proportional figures and a normal hyphen: the tables' tabular-nums gave "Macro-AUC" and "PLM-CA" a figure-wide hyphen.
    It must be tbody th: a plain table.data th loses to the round 4 rule table.data tbody th{font:inherit} */
 table.data tbody th,.mrow .mname{font-variant-numeric:normal}
+
+/* ============================ the badge's neon ring (2026-11-30, the author's request) ============================ */
+/* The venue badge's ring, glow and ping in a neon violet drawn from the NeurIPS crescent (#916BA4, brightened). The green
+   ring had brightness contrast on the hero (12:1) but no colour contrast, so it blended into the green ground; violet on
+   #07100C is 7.2:1 and opposite in hue. Same white pill, same three pings on load (the keyframes keep their name, so the
+   reduced-motion and print rules above still stop them). */
+.badge{--neon:199 125 255;border-color:rgb(var(--neon));
+  box-shadow:0 0 0 1px rgb(var(--neon) / .55),0 0 12px rgb(var(--neon) / .55),0 0 30px rgb(var(--neon) / .3)}
+@keyframes badge-ping{
+  from{box-shadow:0 0 0 1px rgb(var(--neon) / .55),0 0 12px rgb(var(--neon) / .55),0 0 30px rgb(var(--neon) / .3),0 0 0 0 rgb(var(--neon) / .85)}
+  to{box-shadow:0 0 0 1px rgb(var(--neon) / .55),0 0 12px rgb(var(--neon) / .55),0 0 30px rgb(var(--neon) / .3),0 0 0 16px rgb(var(--neon) / 0)}
+}
 
 /* ==== debjyoti.org deployment additions ==== */
 /* None since 2026-11-30: the paper repo's website/ carries its deployment edits itself. Rules added under this heading
