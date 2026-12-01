@@ -1264,6 +1264,18 @@ table.data tbody th,.mrow .mname{font-variant-numeric:normal}
   to{box-shadow:0 0 0 1px rgb(var(--neon) / .55),0 0 12px rgb(var(--neon) / .55),0 0 30px rgb(var(--neon) / .3),0 0 0 16px rgb(var(--neon) / 0)}
 }
 
+/* ============================ the poster line links to its NeurIPS page (2026-12-01, the author's request) ============================ */
+/* One link for the whole line (one large target on phones), the text as before: a faint dotted underline at rest, solid
+   under the pointer, and an arrow after "Sydney" that nudges toward the corner. The phone rule above stacks the line's
+   parts; it now has to reach them inside the link. */
+.talk-poster .when a{color:inherit;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+.talk-poster .when .when-go{display:inline-block;width:.85em;height:.85em;margin-left:.3em;vertical-align:-.04em;transition:transform .2s}
+@media (hover:hover){.talk-poster .when a:hover{text-decoration-style:solid;text-decoration-color:currentColor}.talk-poster .when a:hover .when-go{transform:translate(2px,-2px)}}
+@media (max-width:640px){.talk-poster .when a{display:block}.talk-poster .when>a>span:not(.sr):not(.sep){display:block}.talk-poster .when>a>.sep{display:none}}
+/* the date is an inline-block (it keeps its comma, item 24), and inline-blocks do not take the link's underline: draw it */
+.talk-poster .when a .keep{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+@media (hover:hover){.talk-poster .when a:hover .keep{text-decoration-style:solid;text-decoration-color:currentColor}}
+
 /* ==== debjyoti.org deployment additions ==== */
 /* None since 2026-11-30: the paper repo's website/ carries its deployment edits itself. Rules added under this heading
    are kept: _tools/plant/resync_plant.sh page appends everything from the heading down to the upstream site.css. */
