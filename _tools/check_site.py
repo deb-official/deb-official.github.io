@@ -138,10 +138,13 @@ for p in ['index.html', 'research.html', 'plant/index.html']:
         entry, key = html.unescape(m.group(1)), m.group(2)
         bib.setdefault(key, {})[p] = entry
 for key, by_page in bib.items():
-    texts = set(by_page.values())
+    # line breaks and indentation are layout: BibTeX reads any run of white space as one space, and the PLANT page wraps
+    # its entry narrower to fit its citation panel on phones
+    flat = {p: re.sub(r'\s+', ' ', entry) for p, entry in by_page.items()}
+    texts = set(flat.values())
     if len(texts) > 1:
         problems.append(f'{key}: the entry differs between {", ".join(sorted(by_page))}')
-    for p, entry in by_page.items():
+    for p, entry in flat.items():
         if 'Saha Roy, Debjyoti' not in entry:
             problems.append(f'{key} in {p}: author is not written "Saha Roy, Debjyoti"')
 for key, pages in (('saharoy2026plant', {'index.html', 'research.html', 'plant/index.html'}), ('saharoy2026characterize', {'index.html', 'research.html'})):

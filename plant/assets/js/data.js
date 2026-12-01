@@ -21,12 +21,49 @@ window.PLANT_DATA = {
       ["GKI-ICD (Zhang et al., 2025)", 97.1, 99.3, 20.6, 58.5, 70.7, 55.8],
       ["GPT-4 zero-shot (Yuan et al., 2025)", 90.5, 98.8, 5.0, 56.0, 68.0, 53.5]
     ],
-    ours: ["PLANT (ours)", 97.4, 99.5, 23.0, 59.2, 72.1, 56.9],
+    ours: ["PLANT", 97.4, 99.5, 23.0, 59.2, 72.1, 56.9],
     delta: ["vs. best earlier system", "+0.2 [0.08, 0.31]", "−0.1 [−0.27, 0.06]", "+0.7 [0.48, 0.95]", "+0.3 [0.12, 0.44]", "+1.4 [1.01, 1.88]", "+1.1 [0.72, 1.55]"]
+  },
+  // Appendix Table 11 (appendix.tex): MIMIC-III-full and MIMIC-III-top50 against prior systems; PLANT with Mistral-7B (RQ2's setting).
+  sota3full: {
+    cols: ["Model", "Macro-AUC", "Micro-AUC", "Macro-F1", "Micro-F1", "P@8", "P@15"],
+    rows: [
+      ["Effective-CAN (Liu et al., 2021)", 92.1, 98.9, 10.6, 58.9, 75.8, 60.6],
+      ["MSMN (Yuan et al., 2022)", 95.0, 99.2, 10.3, 58.4, 75.2, 59.9],
+      ["PLM-ICD (Huang et al., 2022)", 92.6, 98.9, 10.4, 59.8, 77.1, 61.3],
+      ["Contrastive + JointLAAT (Lu et al., 2023)", 94.1, 98.8, 11.5, 58.3, 73.9, 59.4],
+      ["KEMTL (Li et al., 2023)", 95.3, 99.6, 12.7, 58.3, 75.6, 59.3],
+      ["AHDD (Zhang and Wang, 2024)", 95.2, 99.3, 10.9, 58.9, 75.3, 60.1],
+      ["CoRelation (Luo et al., 2024)", 95.2, 99.2, 10.2, 59.1, 76.2, 60.7],
+      ["PLM-CA (Edin et al., 2024)", 91.6, 98.9, 10.3, 59.9, 77.2, 61.6],
+      ["MRR (Wang et al., 2024)", 94.9, 99.5, 11.4, 60.3, 77.5, 62.3],
+      ["AKIL (Wang et al., 2024)", 94.8, 99.4, 11.2, 60.5, 78.4, 63.7],
+      ["GKI-ICD (Zhang et al., 2025)", 96.2, 99.3, 12.3, 61.2, 77.7, 62.4]
+    ],
+    ours: ["PLANT", 98.1, 99.9, 14.7, 64.1, 80.3, 65.8],
+    delta: ["vs. best earlier system", "+1.9 [1.15, 2.72]", "+0.3 [0.02, 0.61]", "+2.0 [1.26, 2.58]", "+2.9 [2.14, 3.41]", "+1.9 [1.02, 2.83]", "+2.1 [1.33, 2.74]"]
+  },
+  sota3top50: {
+    cols: ["Model", "Macro-AUC", "Micro-AUC", "Macro-F1", "Micro-F1", "P@5"],
+    rows: [
+      ["Effective-CAN (Liu et al., 2021)", 92.0, 94.5, 66.8, 71.7, 66.4],
+      ["MSMN (Yuan et al., 2022)", 92.8, 94.7, 68.3, 72.5, 68.0],
+      ["PLM-ICD (Huang et al., 2022)", 91.0, 93.4, 66.3, 71.9, 66.0],
+      ["Contrastive + JointLAAT (Lu et al., 2023)", 91.3, 93.7, 67.2, 72.0, 67.9],
+      ["KEMTL (Li et al., 2023)", 94.8, 95.5, 69.5, 72.9, 70.8],
+      ["AHDD (Zhang and Wang, 2024)", 92.8, 94.7, 68.5, 72.8, 67.8],
+      ["CoRelation (Luo et al., 2024)", 93.3, 95.1, 69.3, 73.1, 68.3],
+      ["PLM-CA (Edin et al., 2024)", 91.6, 93.6, 67.1, 71.0, 66.4],
+      ["MRR (Wang et al., 2024)", 92.7, 94.7, 68.7, 73.2, 68.5],
+      ["AKIL (Wang et al., 2024)", 92.8, 95.0, 69.2, 73.4, 68.3],
+      ["GKI-ICD (Zhang et al., 2025)", 93.3, 95.2, 69.2, 73.5, 68.1]
+    ],
+    ours: ["PLANT", 95.1, 96.1, 69.9, 73.8, 70.9],
+    delta: ["vs. best earlier system", "+0.3 [−0.01, 0.58]", "+0.6 [0.17, 1.06]", "+0.4 [0.05, 0.64]", "+0.3 [−0.05, 0.63]", "+0.1 [−0.19, 0.39]"]
   },
   // Table 3: full EUR-Lex and Wiki10-31K.
   xmtc: {
-    cols: ["Model", "EUR-Lex P@1", "P@3", "P@5", "Wiki10 P@1", "P@3", "P@5"],
+    cols: ["Model", "EUR-Lex P@1", "P@3", "P@5", "Wiki10-31K P@1", "P@3", "P@5"],
     rows: [
       ["PECOS (Yu et al., 2022)", 88.41, 75.97, 63.18, 88.69, 80.17, 70.91],
       ["ICXML (Zhu et al., 2023)", 87.10, 74.32, 62.70, 87.61, 79.11, 69.78],
@@ -39,8 +76,8 @@ window.PLANT_DATA = {
       ["ELMO (Zhang et al., 2025)", 87.95, 76.48, 65.91, 88.76, 83.94, 77.45],
       ["ViXML (Ortego et al., 2026)", 88.74, 77.12, 66.85, 89.28, 84.67, 78.92]
     ],
-    ours: ["PLANT (ours)", 90.61, 81.35, 70.24, 90.91, 87.61, 81.33],
-    delta: ["vs. best baseline", "+1.87 [1.14, 2.92]", "+2.47 [1.73, 3.49]", "+1.46 [0.94, 2.11]", "+1.37 [0.76, 1.93]", "+2.23 [1.60, 2.84]", "−0.01 [−0.27, 0.19]"]
+    ours: ["PLANT", 90.61, 81.35, 70.24, 90.91, 87.61, 81.33],
+    delta: ["vs. best earlier system", "+1.87 [1.14, 2.92]", "+2.47 [1.73, 3.49]", "+1.46 [0.94, 2.11]", "+1.37 [0.76, 1.93]", "+2.23 [1.60, 2.84]", "−0.01 [−0.27, 0.19]"]
   },
   // Table 4 (left), RQ5: same LLM fine-tuned without (FT) and with PLANT.
   w1: {
@@ -65,8 +102,8 @@ window.PLANT_DATA = {
   rare: {
     rows: [
       { name: "Mistral-7B",   full: 14.0, common: 7.3, random: 0.8 },
-      { name: "DeepSeek-V3",  full: 15.5, common: 8.1, random: 1.1 },
       { name: "Llama-3.1-8B", full: 16.8, common: 8.0, random: 0.5 },
+      { name: "DeepSeek-V3",  full: 15.5, common: 8.1, random: 1.1 },
       { name: "Phi-3-mini",   full: 13.2, common: 6.9, random: 0.9 }
     ]
   },
@@ -88,13 +125,13 @@ window.PLANT_DATA = {
     metrics: ["Macro-F1", "Macro-AUC", "P@15"],
     full: [23.0, 97.4, 56.9],
     rows: [
-      { what: "No Stage 1, BCE loss",              tag: "single-stage training",      s1: true,  v: [[18.0, -5.0, -5.9, -3.8], [91.0, -6.4, -7.2, -5.4], [52.0, -4.9, -5.7, -3.9]] },
-      { what: "No Stage 1, focal loss + HNM",      tag: "single-stage training",      s1: true,  v: [[19.5, -3.5, -4.2, -2.7], [92.5, -4.9, -5.8, -4.0], [53.5, -3.4, -4.0, -2.7]] },
-      { what: "MSE instead of the ranking loss",   tag: "inside Stage 1",             s1: false, v: [[20.0, -3.0, -3.9, -2.1], [96.0, -1.4, -2.1, -0.8], [53.8, -3.1, -3.9, -2.3]] },
-      { what: "Token frequency instead of MIG",    tag: "inside Stage 1",             s1: false, v: [[20.5, -2.5, -3.2, -1.8], [96.5, -0.9, -1.4, -0.5], [54.0, -2.9, -3.6, -2.1]] },
-      { what: "Plain BCE in Stage 2",              tag: "no focal, smoothing or HNM", s1: false, v: [[21.0, -2.0, -2.6, -1.4], [95.0, -2.4, -3.0, -1.7], [54.8, -2.1, -2.7, -1.5]] },
-      { what: "No hard-negative mining",           tag: "inside Stage 2",             s1: false, v: [[21.0, -2.0, -2.7, -1.3], [96.8, -0.6, -1.0, -0.3], [54.5, -2.4, -3.1, -1.7]] },
-      { what: "No label smoothing",                tag: "inside Stage 2",             s1: false, v: [[21.8, -1.2, -1.8, -0.7], [97.0, -0.4, -0.7, -0.2], [55.8, -1.1, -1.7, -0.6]] }
+      { what: "No Stage 1, BCE loss",              tag: "single-stage training",           s1: true,  v: [[18.0, -5.0, -5.9, -3.8], [91.0, -6.4, -7.2, -5.4], [52.0, -4.9, -5.7, -3.9]] },
+      { what: "No Stage 1, focal loss + HNM",      tag: "single-stage training",           s1: true,  v: [[19.5, -3.5, -4.2, -2.7], [92.5, -4.9, -5.8, -4.0], [53.5, -3.4, -4.0, -2.7]] },
+      { what: "MSE instead of the ranking loss",   tag: "inside Stage 1",                  s1: false, v: [[20.0, -3.0, -3.9, -2.1], [96.0, -1.4, -2.1, -0.8], [53.8, -3.1, -3.9, -2.3]] },
+      { what: "Token frequency instead of MIG",    tag: "inside Stage 1",                  s1: false, v: [[20.5, -2.5, -3.2, -1.8], [96.5, -0.9, -1.4, -0.5], [54.0, -2.9, -3.6, -2.1]] },
+      { what: "Plain BCE in Stage 2",              tag: "no focal loss, smoothing or HNM", s1: false, v: [[21.0, -2.0, -2.6, -1.4], [95.0, -2.4, -3.0, -1.7], [54.8, -2.1, -2.7, -1.5]] },
+      { what: "No hard-negative mining",           tag: "inside Stage 2",                  s1: false, v: [[21.0, -2.0, -2.7, -1.3], [96.8, -0.6, -1.0, -0.3], [54.5, -2.4, -3.1, -1.7]] },
+      { what: "No label smoothing",                tag: "inside Stage 2",                  s1: false, v: [[21.8, -1.2, -1.8, -0.7], [97.0, -0.4, -0.7, -0.2], [55.8, -1.1, -1.7, -0.6]] }
     ]
   }
 };

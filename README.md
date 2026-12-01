@@ -551,7 +551,7 @@ python3 _tools/check_site.py
 ```
 
 It compares the shared sprite, header, footer and head script across the three pages, the figure blocks, the
-publication text and the BibTeX across pages (and with `plant/index.html`), parses the JSON-LD (papers and code must
+publication text and the BibTeX across pages (and with `plant/index.html`; line breaks aside, which BibTeX ignores), parses the JSON-LD (papers and code must
 match on both pages), checks that tags balance, the link rule, local references (with exact case, also against what
 git tracks), ids and the targets of `aria-*` and `data-*` references, forbidden strings, the "Last updated" month
 (with the sitemap and the ProfilePage), the two dark-token blocks, the theme colour and the single `?v=` token, and

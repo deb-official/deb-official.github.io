@@ -13,7 +13,8 @@ set -euo pipefail
 SRC=${SRC:?set SRC to the PLANT paper repo (the folder with website/, neurips-talk/, neurips-poster/)}
 DST=${DST:-$(cd "$(dirname "$0")/../../plant" && pwd)}
 IMG=${IMG:-$(cd "$(dirname "$0")/../../assets/img" && pwd)}   # resized copies used by index.html
-BASE=${BASE:-94cf310}      # paper-repo commit the deployed page was made from (website/ at deployment)
+BASE=${BASE:-eafe342}      # paper-repo commit the deployed page was made from (website/ at deployment). Since 2026-11-30
+                           # website/ carries the deployment edits itself, so the deployed index.html equals BASE's and the patch is empty
 MAKE_VTT=${MAKE_VTT:-$(dirname "$0")/make_vtt.py}
 SITE_REPO=$(cd "$(dirname "$0")/../.." && pwd)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -29,13 +30,17 @@ page() {
   # 2. the CSS additions are one block at the end of site.css
   sed -n '/==== debjyoti.org deployment additions ====/,$p' "$DST/assets/css/site.css" > "$TMP/deploy.css"
   test -s "$TMP/deploy.css" || { echo "deployment CSS block not found" >&2; exit 1; }
-  # 3. everything else as it is upstream (media/ is excluded, so --delete leaves it alone)
-  rsync -a --delete --exclude='_notes/' --exclude='README.md' --exclude='.DS_Store' --exclude='media/' \
+  # 3. everything else as it is upstream (media/ is excluded, so --delete leaves it alone; website/.gitignore ignores media/
+  #    in the paper repo and would make this repo ignore new files in plant/media/)
+  rsync -a --delete --exclude='_notes/' --exclude='README.md' --exclude='.DS_Store' --exclude='media/' --exclude='/.gitignore' \
     --exclude='/index.html' --exclude='/assets/css/site.css' "$SRC/website/" "$DST/"
-  # 4. upstream index.html with the edits re-applied; upstream site.css with the block appended
+  # 4. upstream index.html with the edits re-applied (none since 2026-11-30: an empty patch is skipped); upstream site.css
+  #    with the block appended
   cp "$SRC/website/index.html" "$TMP/new.html"
-  patch --quiet --no-backup-if-mismatch "$TMP/new.html" < "$TMP/deploy.patch" \
-    || { echo "patch did not apply cleanly: merge $TMP/deploy.patch by hand (kept: $DST/index.html)" >&2; trap - EXIT; exit 1; }
+  if [ -s "$TMP/deploy.patch" ]; then
+    patch --quiet --no-backup-if-mismatch "$TMP/new.html" < "$TMP/deploy.patch" \
+      || { echo "patch did not apply cleanly: merge $TMP/deploy.patch by hand (kept: $DST/index.html)" >&2; trap - EXIT; exit 1; }
+  fi
   cp "$TMP/new.html" "$DST/index.html"
   { cat "$SRC/website/assets/css/site.css"; printf '\n'; cat "$TMP/deploy.css"; } > "$DST/assets/css/site.css"
   echo "page synced; if upstream changed, set BASE to the new commit after checking the page: git -C $SRC log -1 --format=%h -- website/"
