@@ -92,15 +92,22 @@ In `index.html`, find the `NEWS` banner. Copy one `<li class="news__item">` to t
 Keep five items in the first list and move the oldest one into the `Earlier news` list right below it.
 
 For a future event, mark it as upcoming, and write the sentence so that it is still true after the event
-("PLANT poster at NeurIPS 2026, Sydney", not "Presenting PLANT"). The tag removes itself once the date in
-`data-until` (the day after the event) arrives, so the page never shows a stale "Upcoming":
+("PLANT poster at NeurIPS 2026, Sydney", not "Presenting PLANT"). Until the moment in `data-until` the tag's dot and
+word blink three times (4.8 s) the first time the tag comes well into view; at that moment the tag removes itself, so
+the page never shows a stale "Upcoming". Write either the day after the event (`2027-03-15`, which begins at midnight
+wherever the visitor is) or, better for an event with a set time, its end with the local offset
+(`2027-03-14T17:00:00-04:00`), the same moment everywhere. The checker fails a value in any other form, an
+`is-upcoming` item without one, and a tag outside such an item or without its `.tag__label`. The blink runs only on
+screens, only once `site.js` has run, and never under reduced motion, forced colours or a request for more contrast:
 
 ```html
-<li class="news__item is-upcoming" data-until="2027-03-15">
+<li class="news__item is-upcoming" data-until="2027-03-14T17:00:00-04:00">
   <time class="news__date" datetime="2027-03-14">Mar 14, 2027</time>
-  <p class="news__text"><span class="tag" data-upcoming-tag>Upcoming</span>Talk at ...</p>
+  <p class="news__text"><span class="tag" data-upcoming-tag><span class="tag__label">Upcoming</span><span class="visually-hidden">,</span></span>Talk at ...</p>
 </li>
 ```
+
+Keep the word in `.tag__label`: that span is what blinks with the dot.
 
 Then update the "Last updated" month in the footer of all three pages, `<lastmod>` of the home and research pages in
 `sitemap.xml`, and `dateModified` of the ProfilePage in the JSON-LD of `index.html` (the checker compares the months).
@@ -245,6 +252,10 @@ second talk gets a hairline and spacing above it automatically.
 - Large images: put resized copies in `assets/img/` and list them in a `srcset` with an honest `sizes`
   (the PLANT poster has 480 and 800 px WebP copies, the talk's poster frame a 1280 px WebP copy).
 - Upcoming talks use the same `is-upcoming` / `data-until` pair as news.
+- Conference page: the PLANT talk's head ends with a `.venue-link` card, which links to the poster's own page in the
+  NeurIPS 2026 program: the NeurIPS mark (`assets/img/neurips-mark.svg`), the domain (`neurips.cc`), the time and the
+  hall and board as NeurIPS lists them. Copy it for another event's page, with that event's own details and link,
+  and check them again on the event's page shortly before the event.
 
 ### Profile links
 
@@ -357,6 +368,7 @@ values; check h compares them with `:root`, so change a role colour in both plac
 | 22.5em–40em | The publication action row: the primary button alone, then at most four actions per row (wraps when text grows) |
 | 26em | The contact address steps down |
 | 30em | Result rows get their numeral column; the talk's event line no longer takes its own line |
+| 32em | The talk's conference card puts its domain, time and place on one line with dots (below: one per line, full width; below 16em the NeurIPS mark sits above the text) |
 | 40em | Tablet: a wider plate; the eyebrows show their `.eyebrow__college` part ("Khoury College" on the home page, the name on the research page; phones drop it) |
 | 48em | Two-column hero, height-aware type and spacing (the eyebrows drop that part again until 64em); the record becomes a two-column table; tall tablets get a taller plate |
 | 50em | Full nav in the bar (below: the phone sheet, two columns on landscape phones) |
@@ -397,7 +409,7 @@ that one failure cannot stop the rest:
 | 3 Dialogs | Native `<dialog>` modals; a dialog opened by a tap or click hides the focus ring until the first key (WebKit rings the autofocused button otherwise); without `showModal` the `[data-nojs-only]` links show instead | `[data-dialog-open="dialog-id"]`, `[data-dialog-close]`; backdrop (press and release on it) and Escape close |
 | 4 Email | Turns the readable address into a button, assembles the address on demand | `[data-email]` |
 | 5 Copy buttons | "Copied" state plus a live-region message; first it wraps each BibTeX line in a span (`.is-wrapped`), so long lines wrap with a hanging indent and the whole entry shows (the text, and so what Copy copies, is unchanged); an entry's first line breaks, when it must, after its brace, so the citation key is never split | bare `[data-copy]` (the `<pre>` of its dialog or `.bibtex` block), `[data-copy="email"]`; optional `[data-copy-label]` |
-| 6 Upcoming labels | Expires "Upcoming" tags | `[data-until="YYYY-MM-DD"]`, `[data-upcoming-tag]` |
+| 6 Upcoming labels | Expires "Upcoming" tags at their moment, also on a page left open (it checks again once a minute and whenever the page is shown again); until then marks each tag `.is-seen` the first time it is well in view, which `site.css` blinks three times | `[data-until="YYYY-MM-DD"]` or `[data-until="2026-12-08T13:00:00+11:00"]`, `[data-upcoming-tag]` |
 | 7 Scroll reveal | Fade-and-rise on scroll; focus inside a hidden block shows it at once | `[data-reveal]` (the hidden state is added by the script only, never in the HTML) |
 | 8 Video posters | Lazy poster frames, captions on, the site's own play button until the talk starts (focus moves to the player when it starts from the keyboard or a click that focused the button) | `<video data-poster="..." data-length="5 min 10 s">` |
 | 9 Portrait flip | One portrait per theme (CSS: dark XOR `.is-alt`); the button shows the other one and a theme change clears it; only the visible face is exposed to assistive technology | `[data-portrait]`, `[data-portrait-flip]` |
@@ -411,9 +423,10 @@ that one failure cannot stop the rest:
 
 Other conventions:
 
-- Motion respects `prefers-reduced-motion`: no reveal, no figure playback, a static hero field, and the portrait swaps
-  instead of turning.
-- Nothing moves on its own for more than five seconds, and nothing loops.
+- Motion respects `prefers-reduced-motion`: no reveal, no figure playback, a static hero field, no blinking
+  "Upcoming" tag, and the portrait swaps instead of turning.
+- Nothing moves on its own for more than five seconds, and nothing loops: the "Upcoming" tags blink three times
+  (4.8 s), once per visit, when they first come well into view (the middle 70% of the window).
 
 ## The paper figures
 
@@ -534,12 +547,17 @@ Things to know before editing them:
   after it starts (the same reason as `.can-turn`): on a cold visit WebKit styled them once without the stylesheet,
   so every link and button colour faded in from the browser default. Without JavaScript the rule does not apply.
   If another first-screen control still fades in on a cold Safari visit, add its selector to that rule.
+  The "Upcoming" tags blink (`tag-blink-dot` on the dot, `tag-blink-label` on the word, three 1.6 s cycles) only
+  once `site.js` has marked a tag `.is-seen` (300 ms well inside the window, so a jump that scrolls past it does not
+  count), and only on screens without reduced motion; a separate rule stops it under forced colours or a request for
+  more contrast.
 - **Forced colours.** Backgrounds that carry data (bars, shaded rows, legend dots, the "chosen" marks) keep their
-  colours.
+  colours, and so do the light discs behind the NeurIPS mark (`.pub__mark`, `.venue-link__mark`), on which it shows.
 - **Print.** Light tokens whatever the theme (the print block repeats the light `--c-*` colours, and check h compares
   them); the wide PLANT drawing; no plate, glyphs, poster thumbnail or routed arrows; links in publications, talks and
   profiles print their address; summaries break only between rows; the publication blocks are block flow (above);
-  a publication's header and its action row, a talk's head and each approach step stay on one page; the footer has no
+  a publication's header and its action row, a talk (its head, card and links) and each approach step stay on one
+  page; the "Upcoming" tags never blink; the footer has no
   bottom padding, so a page that ends exactly with it is not followed by a blank one.
 
 ## Checks before publishing
@@ -551,13 +569,14 @@ python3 _tools/check_site.py
 ```
 
 It compares the shared sprite, header, footer and head script across the three pages, the figure blocks, the
-publication text and the BibTeX across pages (and with `plant/index.html`; line breaks aside, which BibTeX ignores), parses the JSON-LD (papers and code must
-match on both pages), checks that tags balance, the link rule, local references (with exact case, also against what
-git tracks), ids and the targets of `aria-*` and `data-*` references, forbidden strings, the "Last updated" month
-(with the sitemap and the ProfilePage), the two dark-token blocks, the theme colour and the single `?v=` token, and
-warns about `data-until` dates that have passed. It also counts the `PLACEHOLDER` links. The terms the owner has ruled
-out for the site are read from a local, git-ignored list (`_tools/terms.local.txt`, one regular expression per line;
-`SITE_TERMS_FILE` may point elsewhere); without it that part is skipped with a warning. Never commit that list.
+publication text and the BibTeX across pages (and with `plant/index.html`; line breaks aside, which BibTeX ignores),
+parses the JSON-LD (papers and code must match on both pages), checks that tags balance, the link rule, local
+references (with exact case, also against what git tracks), ids and the targets of `aria-*` and `data-*` references,
+forbidden strings, the "Last updated" month (with the sitemap and the ProfilePage), the two dark-token blocks, the
+theme colour and the single `?v=` token, and the "Upcoming" items (the form of every `data-until`; a warning for those
+that have passed). It also counts the `PLACEHOLDER` links. The terms the owner has ruled out for the site are read
+from a local, git-ignored list (`_tools/terms.local.txt`, one regular expression per line; `SITE_TERMS_FILE` may point
+elsewhere); without it that part is skipped with a warning. Never commit that list.
 
 Two warnings do not change the exit code but need acting on:
 
@@ -586,7 +605,7 @@ Then, by hand:
 ### After an event
 
 - Reword the news item and the talk sentence if needed (they are written to stay true afterwards).
-- The "Upcoming" tag and the `is-upcoming` class drop themselves on the `data-until` date; once it has passed, also
+- The "Upcoming" tag and the `is-upcoming` class drop themselves at the `data-until` moment; once it has passed, also
   remove `is-upcoming`, `data-until` and the tag from the HTML.
 - Update "Last updated" in the footer of all three pages, `<lastmod>` in `sitemap.xml` and the ProfilePage
   `dateModified` in `index.html`.

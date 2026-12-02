@@ -6,7 +6,7 @@
 //   3. Dialogs                 [data-dialog-open="id"], [data-dialog-close]
 //   4. Email                   [data-email]         (plain text -> button -> mailto; the address is assembled here)
 //   5. Copy buttons            [data-copy] (bare: the <pre> of its dialog or .bibtex block), [data-copy="email"]
-//   6. "Upcoming" labels       [data-until="YYYY-MM-DD"], [data-upcoming-tag]
+//   6. "Upcoming" labels       [data-until="YYYY-MM-DD" or an ISO time with offset], [data-upcoming-tag] (.is-seen)
 //   7. Scroll reveal           [data-reveal]
 //   8. Video poster frames     <video data-poster="..."> (captions on, the site's own play button)
 //   9. Portrait flip           [data-portrait], [data-portrait-flip] (one portrait per theme)
@@ -304,16 +304,52 @@ function initCopy() {
 }
 
 // ---- 6. "Upcoming" labels --------------------------------------------------------------------------------
-// An element with data-until="YYYY-MM-DD" loses .is-upcoming and its [data-upcoming-tag] children once that
-// day has begun (local time), so the page never shows a stale "Upcoming".
-function initDates() {
-  const now = new Date();
+// An element with data-until loses .is-upcoming and its [data-upcoming-tag] children once that moment has come,
+// so the page never shows a stale "Upcoming". The value is a day, "YYYY-MM-DD", which begins at midnight where the
+// visitor is (write the day after the event), or an ISO time with its offset, "2026-12-08T13:00:00+11:00" (the end
+// of the event), the same moment everywhere. Until then each tag gets .is-seen the first time it is well inside the
+// window, and site.css blinks it three times.
+function untilTime(value) {
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  return day ? new Date(+day[1], day[2] - 1, +day[3]).getTime() : Date.parse(value);
+}
+
+let datesTimer = 0;
+function updateDates() {
+  clearTimeout(datesTimer);
+  let next = Infinity;
   for (const el of document.querySelectorAll('[data-until]')) {
-    const [y, m, d] = el.dataset.until.split('-').map(Number);
-    if (!y || now < new Date(y, m - 1, d)) continue;
+    const left = untilTime(el.dataset.until) - Date.now();
+    if (Number.isNaN(left)) continue;
+    if (left > 0) { next = Math.min(next, left); continue; }
     el.classList.remove('is-upcoming');
     for (const tag of el.querySelectorAll('[data-upcoming-tag]')) tag.hidden = true;
   }
+  // A second past the next moment, and at least once a minute: timers stand still while a device sleeps.
+  if (next < Infinity) datesTimer = setTimeout(updateDates, Math.min(next + 1000, 60000));
+}
+
+function initDates() {
+  if (!document.querySelector('[data-until]')) return;
+  updateDates();
+  // A page shown again (another tab, a phone woken up, the back button) is checked at once.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateDates(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) updateDates(); });
+  if (!('IntersectionObserver' in window)) return;
+  // Seen = 300 ms well inside the window, so a smooth scroll that only passes a tag (a jump from the menu) does not
+  // spend its blinks off screen. (The first call can report a tag only partly in view: hence the ratio test.)
+  const dwell = new Map();
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target: tag, intersectionRatio } of entries) {
+      if (intersectionRatio >= 0.9) {
+        if (!dwell.has(tag)) dwell.set(tag, setTimeout(() => { dwell.delete(tag); seen.unobserve(tag); tag.classList.add('is-seen'); }, 300));
+      } else if (dwell.has(tag)) {
+        clearTimeout(dwell.get(tag));
+        dwell.delete(tag);
+      }
+    }
+  }, { rootMargin: '-15% 0px', threshold: 0.9 });
+  for (const tag of document.querySelectorAll('.is-upcoming [data-upcoming-tag]')) seen.observe(tag);
 }
 
 // ---- 7. Scroll reveal ------------------------------------------------------------------------------------

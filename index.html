@@ -35,12 +35,12 @@
   </script>
   <link rel="preload" href="assets/fonts/fraunces-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=2026-11-25">
+  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-02">
   <link rel="icon" href="assets/img/icons/icon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <script type="module" src="assets/js/site.js?v=2026-11-25"></script>
+  <script type="module" src="assets/js/site.js?v=2026-12-02"></script>
   <link rel="canonical" href="https://debjyoti.org/">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Debjyoti">
@@ -84,7 +84,7 @@
         "inLanguage": "en",
         "mainEntity": { "@id": "https://debjyoti.org/#person" },
         "isPartOf": { "@id": "https://debjyoti.org/#website" },
-        "dateModified": "2026-11-25"
+        "dateModified": "2026-12-02"
       },
       {
         "@type": "Person",
@@ -297,8 +297,10 @@
 
     <!-- ================================================================ NEWS
          To add an item: copy one <li class="news__item"> to the top of the list. Keep five items in the
-         first list and move the oldest into the "Earlier" list below. For a future event add
-         class="is-upcoming" and data-until="YYYY-MM-DD" (the day after): the Upcoming tag hides itself then. -->
+         first list and move the oldest into the "Earlier" list below. For a future event add class="is-upcoming"
+         and data-until: the day after ("YYYY-MM-DD"), or the end of the event with its offset
+         ("2026-12-08T13:00:00+11:00"). Until then the Upcoming tag blinks three times when it first comes into view;
+         after, it hides itself. -->
     <section class="section" id="news" aria-labelledby="news-title">
       <div class="wrap section__grid">
         <header class="section__head">
@@ -307,9 +309,9 @@
         </header>
         <div class="section__body" data-reveal>
           <ul class="news" role="list">
-            <li class="news__item is-upcoming" data-until="2026-12-09">
+            <li class="news__item is-upcoming" data-until="2026-12-08T13:00:00+11:00">
               <time class="news__date" datetime="2026-12-08">Dec 8, 2026</time>
-              <p class="news__text"><span class="tag" data-upcoming-tag>Upcoming<span class="visually-hidden">,</span></span><a class="link" href="#plant">PLANT</a> poster at <strong>NeurIPS 2026</strong>, Sydney (Poster Session 1).</p>
+              <p class="news__text"><span class="tag" data-upcoming-tag><span class="tag__label">Upcoming</span><span class="visually-hidden">,</span></span><a class="link" href="#plant">PLANT</a> poster at <strong>NeurIPS 2026</strong>, Sydney <span class="nowrap">(<a class="link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">Poster Session&nbsp;1<span class="visually-hidden">, its page on the NeurIPS site (opens in a new tab)</span></a>).</span></p>
             </li>
             <li class="news__item">
               <time class="news__date" datetime="2026-11">Nov 2026</time>
@@ -579,11 +581,18 @@
           <h2 class="section__title" id="talks-title">Talks <span class="nowrap">&amp; travel</span></h2>
         </header>
         <div class="section__body">
-          <article class="talk is-upcoming" data-until="2026-12-09" data-reveal>
+          <article class="talk is-upcoming" data-until="2026-12-08T13:00:00+11:00" data-reveal>
             <header class="talk__head">
-              <p class="talk__meta"><span class="tag" data-upcoming-tag>Upcoming<span class="visually-hidden">,</span></span><span><time datetime="2026-12-08">Tue, Dec 8, 2026</time><span class="visually-hidden">,</span></span><span aria-hidden="true">/</span><span>Sydney<span class="visually-hidden">,</span></span><span class="talk__sep" aria-hidden="true">/</span><span class="talk__event">NeurIPS 2026, Poster Session 1</span></p>
+              <p class="talk__meta"><span class="tag" data-upcoming-tag><span class="tag__label">Upcoming</span><span class="visually-hidden">,</span></span><span><time datetime="2026-12-08">Tue, Dec 8, 2026</time><span class="visually-hidden">,</span></span><span aria-hidden="true">/</span><span>Sydney<span class="visually-hidden">,</span></span><span class="talk__sep" aria-hidden="true">/</span><span class="talk__event">NeurIPS 2026, Poster Session 1</span></p>
               <h3 class="talk__title">Don&rsquo;t Pay Attention, PLANT It</h3>
               <p class="prose">Watch the five-minute talk recorded for NeurIPS 2026, or open the slides and the poster.</p>
+              <!-- The poster's own page in the NeurIPS 2026 program (time, hall and board as NeurIPS lists them). -->
+              <a class="venue-link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">
+                <span class="venue-link__mark"><img src="assets/img/neurips-mark.svg" width="24" height="24" loading="lazy" decoding="async" alt=""></span>
+                <span class="venue-link__title">NeurIPS 2026 poster <span class="nowrap">page<span class="visually-hidden">,</span><svg class="icon icon--out" aria-hidden="true"><use href="#i-arrow-out"/></svg></span></span>
+                <span class="venue-link__meta"><b>neurips.cc</b><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap"><time datetime="2026-12-08T10:00+11:00">10:00</time>&ndash;<time datetime="2026-12-08T13:00+11:00">13:00</time>&nbsp;AEDT</span><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap">Hall&nbsp;1&ndash;4, #S4209</span></span>
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
             </header>
             <div class="talk__grid">
               <div>
@@ -742,7 +751,7 @@
       </div>
       <p class="site-footer__meta">
         <span>&copy; 2026 Debjyoti Saha Roy</span>
-        <span>Last updated <time datetime="2026-11">Nov 2026</time></span>
+        <span>Last updated <time datetime="2026-12">Dec 2026</time></span>
         <a href="#top">Back to top</a>
       </p>
     </div>
@@ -973,7 +982,7 @@
 
   <!-- The other two modules come last: they are deferred anyway, and placed here they do not compete with this page's
        HTML and CSS for a slow connection (site.js, in the <head>, still runs first). -->
-  <script type="module" src="assets/js/field.js?v=2026-11-25"></script>
-  <script type="module" src="assets/js/figures.js?v=2026-11-25"></script>
+  <script type="module" src="assets/js/field.js?v=2026-12-02"></script>
+  <script type="module" src="assets/js/figures.js?v=2026-12-02"></script>
 </body>
 </html>

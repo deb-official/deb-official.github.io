@@ -22,7 +22,8 @@ The site has no build step, so the parts that are duplicated by hand are compare
   h. "Last updated" equal in the three footers and in the same month as the sitemap's <lastmod> (home and research)
      and the ProfilePage dateModified; the two dark-token blocks equal; every --c-* colour of the print block equal
      to the light tokens; the theme colour equal to --paper everywhere
-  i. warnings for data-until dates that have passed
+  i. Upcoming items: every data-until is a day (YYYY-MM-DD) or an ISO time with its offset, every .is-upcoming has
+     one, every Upcoming tag sits inside one and keeps its word in .tag__label; a warning for each that has passed
   j. each publication's text (venue, title, authors, summary, results, facts, abstract) identical on both pages
   k. every JSON-LD block parses; its ScholarlyArticle and SoftwareSourceCode nodes are equal on both pages
   l. tags balance on every page (the first mismatch is reported with its line)
@@ -530,14 +531,38 @@ for k in ('theme_color', 'background_color'):
         problems.append(f'site.webmanifest: {k} {manifest.get(k)} differs from --paper ({light})')
 check('h. "Last updated", dark and print tokens, theme colour', problems)
 
-# ---- i. dates that have passed ----------------------------------------------------------------------------------
-today = datetime.date.today()
+# ---- i. Upcoming items (site.js §6): the data-until form, the item around each tag, the tag's word; passed dates ---
+problems = []
+today, now = datetime.date.today(), datetime.datetime.now(datetime.timezone.utc)
 for p in PAGES:
-    for m in re.finditer(r'data-until="(\d{4})-(\d{2})-(\d{2})"', SRC[p]):
-        until = datetime.date(*map(int, m.groups()))
-        if until <= today:
-            line = SRC[p].count('\n', 0, m.start()) + 1
-            warnings.append(f'[i] {p}:{line}: data-until {until} has passed: reword the item and remove the Upcoming parts')
+    for n in walk(parsed[p].root):
+        v = n.attrs.get('data-until')
+        if 'is-upcoming' in n.classes() and v is None:
+            problems.append(f'{p}:{n.line}: .is-upcoming without data-until: it would stay "Upcoming" for good')
+        if 'data-upcoming-tag' in n.attrs:
+            a = n.parent
+            while a is not None and 'data-until' not in a.attrs:
+                a = a.parent
+            if a is None:
+                problems.append(f'{p}:{n.line}: an Upcoming tag outside any element with data-until never goes')
+            if not any('tag__label' in c.classes() for c in walk(n)):
+                problems.append(f'{p}:{n.line}: an Upcoming tag without its word in .tag__label (only the dot would blink)')
+        if v is None:
+            continue
+        try:
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}', v):
+                gone = datetime.date.fromisoformat(v) <= today
+            elif re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)', v):
+                gone = datetime.datetime.fromisoformat(v.replace('Z', '+00:00')) <= now
+            else:
+                raise ValueError(v)
+        except ValueError:
+            problems.append(f'{p}:{n.line}: data-until "{v}" is neither a day (YYYY-MM-DD) nor an ISO time with its '
+                            'offset (2026-12-08T13:00:00+11:00): the item would stay "Upcoming" for good')
+            continue
+        if gone:
+            warnings.append(f'[i] {p}:{n.line}: data-until {v} has passed: reword the item and remove the Upcoming parts')
+check('i. Upcoming items and data-until values', problems)
 
 # ---- j. publication text identical on both pages ---------------------------------------------------------------
 problems = []
