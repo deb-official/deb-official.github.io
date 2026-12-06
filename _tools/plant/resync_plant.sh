@@ -13,14 +13,14 @@ set -euo pipefail
 SRC=${SRC:?set SRC to the PLANT paper repo (the folder with website/, neurips-talk/, neurips-poster/)}
 DST=${DST:-$(cd "$(dirname "$0")/../../plant" && pwd)}
 IMG=${IMG:-$(cd "$(dirname "$0")/../../assets/img" && pwd)}   # resized copies used by index.html
-BASE=${BASE:-08de782}      # paper-repo commit the deployed page was made from (website/ at deployment). Since 2026-11-30
+BASE=${BASE:-7daf757}      # paper-repo commit the deployed page was made from (website/ at deployment). Since 2026-11-30
                            # website/ carries the deployment edits itself, so the deployed index.html equals BASE's and the patch is empty
 MAKE_VTT=${MAKE_VTT:-$(dirname "$0")/make_vtt.py}
 SITE_REPO=$(cd "$(dirname "$0")/../.." && pwd)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
 mark() {  # record a copy into this repo (not a dry run elsewhere) for _tools/site_sync.py
-  if [ "$DST" = "$SITE_REPO/plant" ]; then python3 "$SITE_REPO/_tools/site_sync.py" mark plant --src "$SRC" "$@"; fi
+  if [ "$DST" = "$SITE_REPO/plant" ]; then python3 "$SITE_REPO/_tools/site_sync.py" mark plant "$@" --src "$SRC"; fi
 }
 
 page() {

@@ -1,5 +1,5 @@
 /* PLANT project site — interactions. No build step, no dependencies beyond KaTeX.
-   Paper numbers live in data.js; attention case studies in attention_data.js; the code map in codemap.js. */
+   Paper numbers live in data.js; attention case studies in attention_data.js. */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -159,7 +159,7 @@
     const menuBtn = $("#menu-btn"), menu = $("#menu");
     menu.innerHTML = $$(".nav-links a").map((a) => `<a href="${a.getAttribute("href")}">${a.textContent}</a>`).join("") +
       '<hr><a href="https://arxiv.org/abs/2410.23066" target="_blank" rel="noopener">Paper<span class="sr"> (opens in a new tab)</span></a>' +
-      '<a href="https://github.com/deb-official/plant" target="_blank" rel="noopener">Code<span class="sr"> (opens in a new tab)</span></a>';
+      '<a href="https://github.com/deb-official/plant" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a>';
     let menuY = 0, watcher = null;
     const setMenu = (open, refocus) => {
       menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open));
@@ -941,26 +941,6 @@
     addEventListener("resize", () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(rt); rt = setTimeout(() => { drawSize(); drawQ(); }, 150); });
   }
 
-  /* ---------- theory-to-code map: the whole section stays hidden until an entry has code ---------- */
-  function codemap() {
-    const map = window.PLANT_CODEMAP || [], sec = $("#code");
-    if (!map.some((c) => c.code)) return;   // the section stays hidden (index.html) and has no nav link until an entry has code
-    sec.hidden = false;
-    const talk = $('.nav-links a[href="#talk"]'); if (talk) talk.insertAdjacentHTML("beforebegin", '<a href="#code">Code</a>');
-    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    $("#codemap").innerHTML = map.map((c) => {
-      const code = c.code
-        ? `<div class="cm-code"><div class="path">${c.url ? `<a href="${c.url}" target="_blank" rel="noopener" style="color:inherit">${c.file}<span class="sr"> (opens in a new tab)</span></a>` : c.file}</div><pre>${c.code.split("\n").map((ln, i) => `<span class="ln${c.hl.includes(c.start + i) ? " hl" : ""}" data-n="${c.start + i}">${esc(ln) || " "}</span>`).join("")}</pre></div>`
-        : `<div class="cm-code soon">Annotated code coming soon.</div>`;
-      const notes = (c.notes || []).map((x) => `<p style="margin-top:8px">${x}</p>`).join("");
-      return `<div class="cm-item" id="code-${c.concept}"><div class="cm-theory"><h3>${c.title}</h3><p>${c.where}</p><span class="math math-d" data-tex="${esc(c.tex).replace(/"/g, "&quot;")}"></span>${notes}</div>${code}</div>`;
-    }).join("");
-    map.filter((c) => c.code).forEach((c) => {
-      const host = $(`[data-concept="${c.concept}"] .prose, .prose[data-concept="${c.concept}"]`);
-      if (host) host.insertAdjacentHTML("beforeend", `<p><a href="#code-${c.concept}">See the code for this step →</a></p>`);
-    });
-  }
-
   /* ---------- talk: the title frame loads as the reader approaches (and before printing); the video itself only when it is played ---------- */
   function talk() {
     const v = $(".talk video"), play = $(".talk .play");
@@ -982,5 +962,5 @@
   }
 
   const run = (fn) => { try { fn(); } catch (e) { console.error("[plant-site]", fn.name, e); } };
-  [codemap, chrome, demo, dots, pipeline, mig, rank, attention, results, ablations, charts, scrollWatch, talk, printing, math].forEach(run);
+  [chrome, demo, dots, pipeline, mig, rank, attention, results, ablations, charts, scrollWatch, talk, printing, math].forEach(run);
 })();

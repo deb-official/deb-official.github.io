@@ -326,17 +326,6 @@ figcaption{font-size:.84375rem;line-height:1.5;color:var(--muted);margin-top:10p
 .limit{border:1px solid var(--line);border-radius:var(--radius-s);padding:18px 20px;font-size:.90625rem;line-height:1.55;color:var(--ink-2);background:var(--surface)}
 .limit b{display:block;color:var(--ink);margin-bottom:6px;font-size:.9375rem;font-weight:600}
 .limit::before{counter-increment:l;content:"0" counter(l);font:var(--label);letter-spacing:var(--label-ls);color:var(--muted);display:block;margin-bottom:10px}
-.cm{display:grid;gap:12px}
-.cm-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;background:var(--surface)}
-.cm-theory{padding:18px 20px;border-right:1px solid var(--line)}
-.cm-theory h3{margin:0 0 4px;font:600 .96875rem/1.3 var(--sans);letter-spacing:normal;font-variation-settings:normal} .cm-theory p{margin:0;font-size:.84375rem;color:var(--muted);line-height:1.5}
-.cm-theory .math-d{font-size:.9em;text-align:left;margin-top:8px}
-.cm-code{background:#0B1410;color:#CFE3D6;font:400 .78125rem/1.7 var(--mono);padding:16px 18px;overflow-x:auto;display:flex;flex-direction:column;justify-content:center;min-height:100%}
-.cm-code .path{color:#7FE0A8;margin-bottom:8px;font-size:.75rem} .cm-code pre{margin:0;font:inherit}
-.cm-code .ln{display:block;padding:0 6px;border-radius:4px} .cm-code .ln.hl{background:rgba(127,224,168,.14);box-shadow:inset 2px 0 0 #7FE0A8}
-.cm-code .ln::before{content:attr(data-n);display:inline-block;width:3.2em;color:#5E7568;user-select:none}
-.cm-code.soon{color:#6F8A7B;font-size:.8125rem}
-@media (max-width:760px){.cm-item{grid-template-columns:minmax(0,1fr)}.cm-theory{border-right:0;border-bottom:1px solid var(--line)}}
 .bib{position:relative;background:#0B1410;color:#CFE3D6;border-radius:var(--radius);padding:24px;font:400 .8125rem/1.7 var(--mono);overflow-x:auto}
 .bib pre{margin:0;font:inherit} .bib .btn{position:absolute;top:14px;right:14px}
 footer{padding:44px 0 64px;border-top:1px solid var(--line);font-size:.84375rem;color:var(--muted)}
@@ -564,7 +553,7 @@ table.data tr.ours td:first-child{background:var(--green-soft)}
 
   /* page breaks */
   section{padding:14pt 0}
-  .card,.stat,.vs,.limit,.legend3>div,.stage-card,.practice,.bib,.cm-item,.explain,.pair-row,.gauges,.bar-row,.abl-row,.facts li,table.data tr,.chart,.versus,.pipe,.mig-grid>div{break-inside:avoid}
+  .card,.stat,.vs,.limit,.legend3>div,.stage-card,.practice,.bib,.cx,.tr-step,.explain,.pair-row,.gauges,.bar-row,.abl-row,.facts li,table.data tr,.chart,.versus,.pipe,.mig-grid>div{break-inside:avoid}
   .panel{break-inside:auto}   /* results tabs are taller than half a page: let them flow, keep their rows and charts whole */
   h2,h3,.card-head,.eyebrow,.tag,.legend,#size-legend,table.data tr.grp{break-after:avoid}
   h1,h2,h3{break-inside:avoid}   /* a heading never splits across two pages */
@@ -594,6 +583,7 @@ table.data tr.ours td:first-child{background:var(--green-soft)}
 
 /* reveal sooner and shorter; inline math never breaks mid-expression */
 .js .rv{transform:translateY(10px);transition-duration:.5s}
+@media (prefers-reduced-motion:reduce){.js .rv{transform:none}}
 .math:not(.math-d){white-space:nowrap}
 .aside{margin-top:24px;max-width:68ch;padding:14px 18px;border-left:2px solid var(--line-2);font-size:var(--fs-ui);line-height:1.55;color:var(--ink-2)} .aside b{color:var(--ink);font-weight:600}
 
@@ -753,8 +743,8 @@ h2,h3,.card-title,.subtitle{text-wrap:balance} .prose p,.stat p,.note,.limit{tex
 @media screen and (min-width:861px) and (max-width:1019px) and (hover:hover){.home:hover .home-url{clip-path:none}}
 /* the section bar gives up 48 px between 861 and 939 px, so the crumb fits beside it without the bar scrolling */
 @media (min-width:861px) and (max-width:939px){.nav .wrap{gap:16px}.nav-links a{padding-left:8px;padding-right:8px}}
-/* While the section bar also lists Code (without JavaScript, before site.js has run, and once the code is released), it is
-   58 px longer: the name waits until 1130 px and the address until 1080 px, and the bar's squeeze reaches 989 px. */
+/* The section bar always lists Code (ten pills), which makes it 58 px longer: the name waits until 1130 px and the address
+   until 1080 px, and the bar's squeeze reaches 989 px. */
 @media (min-width:1080px) and (max-width:1129px){.nav:has(.nav-links a[href="#code"]) .home-name{display:none}.nav:has(.nav-links a[href="#code"]) .home-url{display:inline}}
 @media screen and (min-width:1020px) and (max-width:1079px){
   .nav:has(.nav-links a[href="#code"]) .home-url{position:absolute;top:calc(50% + var(--nav-h)/2 + 8px);margin-left:-6px;padding:8px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-fg);font:500 .8125rem/1 var(--sans);letter-spacing:0;opacity:1;text-decoration-color:transparent;box-shadow:var(--shadow);white-space:nowrap;clip-path:inset(50%)}
@@ -964,6 +954,12 @@ html:not(.js) .panel[hidden]{display:block} html:not(.js) .tabbar{display:none}
   .tabbar .tab[aria-selected=true]{border-bottom:3px solid Highlight}
   .rk.j{outline:3px solid Highlight} .rk.h{outline:3px dashed Highlight}
 }
+/* KaTeX draws an accent (the hat of ŷ, π̂) or the slash of ≠ over its base glyph; the backplate behind the second run would
+   hide the first, so formulas keep their own painting, in the user's text colour */
+@media (forced-colors:active){.katex{forced-color-adjust:none;color:CanvasText}.katex *{color:inherit!important}}
+/* …and the method section's coloured terms keep the user's Canvas behind them: under forced-color-adjust:none their tint
+   would stay, and with a page theme other than the palette's (a saved choice) the text would stand on it at 1.2:1 */
+@media (forced-colors:active){.katex .t-mig,.katex .t-ndcg,.katex .t-prob{background:Canvas}}
 
 /* round 4 verification fixes: the rare-label chart prints whole (the GP pair pushed it across a page break) */
 @media print{#rare-bars{break-inside:avoid}}
@@ -1215,9 +1211,11 @@ html.js:not(.js-ran) .rv{animation:rv-safety 0s 3s forwards}
 
 /* the crumb's address tooltip (861-1019 px) can be reached and dismissed (WCAG 1.4.13): an invisible bridge under the mark
    keeps it open while the pointer moves down to it, and Escape hides it until the pointer or focus leaves (site.js toggles
-   tip-off). When the code section ships, the 1020-1079 px :has(a[href="#code"]) tooltip needs the same pair (item 18) */
+   tip-off). The 1020-1079 px :has(a[href="#code"]) tooltip has the same pair, now that the bar lists Code (item 18) */
 @media screen and (min-width:861px) and (max-width:1019px) and (hover:hover){.home:hover::after{content:"";position:absolute;left:-6px;top:100%;width:calc(100% + 100px);height:calc(var(--nav-h)/2 + 10px)}}
 @media screen and (min-width:861px) and (max-width:1019px){.home.tip-off .home-url{clip-path:inset(50%)}}
+@media screen and (min-width:1020px) and (max-width:1079px) and (hover:hover){.nav:has(.nav-links a[href="#code"]) .home:hover::after{content:"";position:absolute;left:-6px;top:100%;width:calc(100% + 100px);height:calc(var(--nav-h)/2 + 10px)}}
+@media screen and (min-width:1020px) and (max-width:1079px){.nav:has(.nav-links a[href="#code"]) .home.tip-off .home-url{clip-path:inset(50%)}}
 
 /* Windows High Contrast: pressed controls keep their own colours (round 4), so their focus ring took the leaf green, 1.6:1 on
    Canvas; the ring is drawn in system colours, and the active stage card is outlined, as the selected states are (item 19) */
@@ -1275,6 +1273,120 @@ table.data tbody th,.mrow .mname{font-variant-numeric:normal}
 /* the date is an inline-block (it keeps its comma, item 24), and inline-blocks do not take the link's underline: draw it */
 .talk-poster .when a .keep{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
 @media (hover:hover){.talk-poster .when a:hover .keep{text-decoration-style:solid;text-decoration-color:currentColor}}
+
+/* ============================ the code walkthrough (#code) ============================ */
+#code .sub{margin-top:clamp(40px,4.6vw,56px)}
+#code .prose h3{font-size:1.35rem}
+#code .prose .tag+h3{margin-top:.6em}
+#code .aside p{margin:0} #code .aside p+p{margin-top:.7em}
+.tag-eq{display:inline-block;font:var(--label);letter-spacing:var(--label-ls);text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.cw-cap{margin:12px 0 0;max-width:40em}
+.cw-out{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(28px,3.4vw,36px) 0 0}
+.nb{display:inline-grid;place-items:center;flex:none;width:1.1875rem;height:1.1875rem;border-radius:99px;background:var(--green);color:var(--bg);font:600 .71875rem/1 var(--mono);letter-spacing:0;text-indent:0}
+
+/* the excerpt: verbatim lines, soft-wrapped with a hanging indent; it never scrolls sideways */
+.cx{--cxd:4;--cxg:calc(var(--cxd)*1ch + 1.5ch);min-width:0;margin-top:14px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface-2);overflow:hidden;font:400 .75rem/1.7 var(--mono);letter-spacing:0}
+.cx-head{margin:0;border-bottom:1px solid var(--line);line-height:1.35}
+.cx-head a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:38px;padding:8px 14px;color:var(--muted);text-decoration:none}
+.cx-path{flex:1 1 auto;min-width:0;overflow-wrap:anywhere} .cx-path b{font-weight:600;color:var(--ink-2)}
+.cx-where{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cx-where svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.cx-head a:hover .cx-where{text-decoration-thickness:2px} .cx-head a:hover svg{transform:translate(2px,-2px)}
+.cx-head a:focus-visible{outline-offset:-3px}
+@media (pointer:coarse){.cx-head a{min-height:44px}}
+.cx-pre{margin:0;padding:10px 0 12px;font:inherit;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;hyphens:none;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.cx-pre code{font:inherit}
+.cx-l{display:block;position:relative;padding:0 14px 0 calc(14px + var(--cxg) + var(--cxi,0)*1ch + 2ch);text-indent:calc(-1*(var(--cxi,0)*1ch + 2ch))}
+.cx-l::before{content:attr(data-n);content:attr(data-n) / "";position:absolute;left:14px;top:0;width:calc(var(--cxd)*1ch);text-align:right;text-indent:0;color:var(--muted);-webkit-user-select:none;user-select:none}
+.cx .c{color:var(--muted)}
+.cx-gap{display:block;height:14px;width:2.7ch;margin-left:calc(14px + var(--cxd)*1ch - 2.7ch);background:radial-gradient(circle,var(--muted) 1px,transparent 1.5px) 0 50%/.9ch 100% repeat-x;-webkit-user-select:none;user-select:none}
+.cx-d{background:none;color:inherit;font-weight:600;box-shadow:inset 0 -1px 0 var(--line-2)}
+.cx-d.new{padding:1px 0;border-radius:3px;background:var(--green-soft);color:var(--green);box-shadow:none}
+@media (max-width:480px){.cx-dir{display:none}}
+/* the hinted break inside a marked name is for the narrowest phones; wider, the name moves whole to the next line */
+@media (min-width:361px){.cx-d wbr{display:none}}
+@media (max-width:400px){.cx-head a{padding-inline:10px;column-gap:3px}.cx-where{gap:2px}.cx-l{padding-right:10px;padding-left:calc(10px + var(--cxg) + var(--cxi,0)*1ch + 2ch)}.cx-l::before{left:10px}.cx-gap{margin-left:calc(10px + var(--cxd)*1ch - 2.7ch)}}
+
+/* formulas: reserved heights, left-aligned */
+.eq-m{min-width:0;min-height:1.9em;color:var(--ink)} .eq-m.tall{min-height:3.1em}
+.eq-m .math-d{padding:0;font-size:1em;text-align:left}
+.eq-m .katex-display{margin:0;text-align:left} .eq-m .katex-display>.katex{text-align:left}
+/* 8 px of ink room above and below the tallest glyphs, at no cost in height (flow-root keeps the negative margins from
+   collapsing through the box) */
+#code .eq-m{display:flow-root} #code .eq-m .math-d{padding-block:8px;margin-block:-8px}
+
+/* the figure: one score, six steps */
+.trace{margin-top:28px}
+.trace .card-head{margin-bottom:16px}
+.card-sub{margin:2px 0 0;font:400 .8125rem/1.4 var(--sans);color:var(--muted);text-wrap:pretty}
+.tr-gh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 6px}
+.tr-grp:first-child>.tr-gh{margin-top:0}
+.tr-steps{list-style:none;margin:0;padding:0}
+.tr-step{display:grid;grid-template-columns:1.1875rem minmax(0,1fr);column-gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tr-step>.nb{grid-column:1;grid-row:1;margin-top:.1em}
+.tr-step:target>.nb{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--green-2)}
+/* a deep link into a reveal block: the block fades in without its 10 px rise, which would otherwise carry the target up
+   from where the jump placed it, 20 px below the header */
+#code .rv:has(:target),#code .rv:target{transform:none;transition-property:opacity}
+.tr-idea{grid-column:2;min-width:0}
+.tr-idea.r2,.tr-idea.r3{grid-column:1/-1;margin-top:14px}
+.tr-t{margin:0;font:600 .9375rem/1.35 var(--sans);letter-spacing:0;color:var(--ink);font-variation-settings:normal}
+.tr-idea .eq-m{margin:6px 0 0 calc(-1.1875rem - 12px)}
+.tr-idea.r2 .eq-m,.tr-idea.r3 .eq-m{margin:0}
+.tr-code{grid-column:1/-1;min-width:0} .tr-code .cx{margin-top:12px}
+.tr-n{margin:6px 0 0;max-width:46rem;font-size:var(--fs-note);line-height:1.5;color:var(--muted);text-wrap:pretty}
+.tr-n+.tr-n{margin-top:4px}
+.tr-n .mono{font-size:.92em;color:var(--ink-2)}
+/* symbols in the notes read as the formulas do: in KaTeX's math italic, the file the formulas load, at KaTeX's size and no
+   taller than the line. The face is optional: if the file is not there within 100 ms of the first layout (a first visit on a
+   slow connection), the notes keep the local serif italic for that visit, so no word moves when it arrives. Without
+   JavaScript (no formula loads it), the local serif italic */
+@font-face{font-family:"PLANT Math";src:url(../vendor/katex/fonts/KaTeX_Math-Italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:optional}
+.tr-n i{font-family:"Times New Roman",Times,serif;font-size:1.18em;line-height:0}
+.js .tr-n i{font-family:"PLANT Math","Times New Roman",Times,serif}
+/* the two inline formulas (|𝓛| in the subtitle, π̂ in step 4's note) hold the width KaTeX gives them from the start, and
+   KaTeX's line box stays inside the line, so nothing moves when they render */
+#code .card-sub .math{display:inline-block;width:1.47em} #code .tr-n .math{display:inline-block;width:.715em}
+#code .math:not(.math-d) .katex{line-height:1}
+@media (min-width:1200px){
+  .tr-gh{margin:14px 0 6px}
+  .tr-step{grid-template-columns:minmax(min(16rem,40%),1fr) 1.1875rem minmax(0,46rem);column-gap:18px;padding:0;border-top:0}
+  .tr-step::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:1px;background:var(--line-2)}
+  .tr-multi::before{grid-row:1/4}
+  .tr-step>.nb{grid-column:2;margin-top:17px;z-index:1;box-shadow:0 0 0 4px var(--surface)}
+  .tr-step:target>.nb{box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--green-2)}
+  .tr-idea{grid-column:1;grid-row:1;padding:14px 0}
+  .tr-idea .eq-m,.tr-idea.r2 .eq-m,.tr-idea.r3 .eq-m{margin:6px 0 0}
+  .tr-code{grid-column:3;grid-row:1;padding:10px 0} .tr-code .cx{margin-top:0}
+  .tr-multi>.tr-idea{padding-bottom:6px} .tr-multi>.tr-code{padding-bottom:0}
+  .tr-idea.r2,.tr-idea.r3{grid-column:1;margin-top:0;padding:0 0 6px}
+  .tr-idea.r2,.tr-code.r2{grid-row:2} .tr-idea.r3,.tr-code.r3{grid-row:3}
+  .tr-idea.r3{padding-bottom:14px}
+  .tr-code.r2,.tr-code.r3{padding:12px 0 0} .tr-code.r3{padding-bottom:10px}
+}
+
+/* in practice: the run map, the tiles, run it */
+.runmap{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:18px 0 0;padding:0}
+.runmap li{display:flex;align-items:center}
+.runmap li:not(:last-child)::after{content:"";flex:none;width:12px;height:1px;margin:0 5px;background:var(--line-2)}
+.runmap .tag{white-space:nowrap}
+@media (max-width:600px){.runmap .st{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.runmap li:not(:last-child)::after{width:8px;margin:0 4px}}
+#code .practice{margin-top:14px}
+.cw-run{margin-top:clamp(22px,2.8vw,28px)}
+.cw-run-h{margin:0 0 8px;font:var(--label);letter-spacing:var(--label-ls);text-transform:uppercase;color:var(--muted);font-variation-settings:normal}
+.cw-run ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--fs-note);line-height:1.5;color:var(--ink-2)}
+.cw-run li{max-width:46em;text-wrap:pretty}
+.cw-run .mono{font-size:.92em}
+@media (pointer:coarse){#code-run a{padding-block:3px;margin-block:-3px}}
+@media (min-width:921px){.cw-run ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}}
+
+@media print{.cx{background:#fff;border-color:#bbb}.cx-where svg{display:none}.card.trace{break-inside:auto}}
+@media print{#code .with-note>.aside,#code-changes>.prose,#code .runmap,#code .cw-run{break-inside:avoid}#code-changes>.prose{break-after:avoid}}
+@media (forced-colors:active){.nb{forced-color-adjust:none;background:CanvasText;color:Canvas}.cx-d:not(.new){color:CanvasText}.cx-d.new{outline:1px solid Highlight}}
+@media (forced-colors:active){.cx-gap{background:none;height:0;margin-block:6px;border-top:2px dotted CanvasText}}
+
+/* ten pills at 861–939 px: side padding 8 → 5 px */
+@media (min-width:861px) and (max-width:939px){.nav:has(.nav-links a[href="#code"]) .nav-links a{padding-left:5px;padding-right:5px}}
 
 /* ==== debjyoti.org deployment additions ==== */
 /* None since 2026-11-30: the paper repo's website/ carries its deployment edits itself. Rules added under this heading

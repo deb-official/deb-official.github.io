@@ -63,7 +63,7 @@
       </ol>
     </nav>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#problem">Problem</a><a href="#method">Method</a><a href="#stage1">Stage&nbsp;1</a><a href="#attention">Attention</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#limits">Limits</a><a href="#talk">Talk</a><a href="#cite">Cite</a>
+      <a href="#problem">Problem</a><a href="#method">Method</a><a href="#stage1">Stage&nbsp;1</a><a href="#attention">Attention</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#limits">Limits</a><a href="#code">Code</a><a href="#talk">Talk</a><a href="#cite">Cite</a>
     </nav>
     <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Sections" aria-expanded="false" aria-controls="menu">
       <svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -323,7 +323,7 @@
             <div class="slider"><label for="mi-t">Documents with the token</label> <output id="mo-t" for="mi-t" aria-live="off"></output><input type="range" id="mi-t" min="1" max="99"></div>
             <div class="slider"><label for="mi-b">Documents with both</label> <output id="mo-b" for="mi-b" aria-live="off"></output><input type="range" id="mi-b" min="0" max="99"></div>
             <div class="mig-out" aria-live="polite" aria-atomic="true"><b id="mig-bits">0.000</b><span>bits of mutual information</span></div>
-            <p class="note" style="margin:0 0 10px">Scaled to <span class="nw">0–1</span> within each label, this number is the token’s relevance <span class="math" data-tex="r"><i>r</i></span> for that label.</p>
+            <p class="note" style="margin:0 0 10px">Scaled to <span class="nw">0–1</span>, this number is the token’s relevance <span class="math" data-tex="r"><i>r</i></span> for that label.</p>
             <div class="meter"><span>Co-occurrences</span><div class="track"><div class="fill" id="mm-co"></div></div><em id="mv-co"></em></div>
             <div class="meter"><span>P(label)</span><div class="track"><div class="fill" id="mm-pl"></div></div><em id="mv-pl"></em></div>
             <div class="meter"><span>P(label | token)</span><div class="track"><div class="fill ink" id="mm-plt"></div></div><em id="mv-plt"></em></div>
@@ -565,14 +565,147 @@
 </section>
 
 <!-- ============================ CODE ============================ -->
-<section id="code" hidden>
+<section id="code">
   <div class="wrap">
-    <div class="eyebrow"><i></i> From equation to code</div>
-    <div class="prose rv">
-      <h2>Where each idea lives in the code</h2>
-      <p>Each row pairs one piece of the method with the lines that implement it. The annotated walkthrough is being prepared; the map below shows what it will cover.</p>
+    <div class="eyebrow"><i></i> The code</div>
+    <div class="with-note">
+      <div class="prose rv"><h2>Follow <span class="planted">the planted score</span> through the code</h2><p>One number carries PLANT: the score a label gives a token. The figure follows it through the repository in six steps, each pairing a formula with the lines that compute it. To use PLANT, start with <a href="#code-changes">what changes in your training loop</a>.</p></div>
+      <div class="aside rv">
+        <p><b>A live repository.</b> The code is the maintained version of PLANT, and it keeps evolving. Everything quoted here comes from one commit, <a href="https://github.com/deb-official/plant/tree/7a11da7575bb0d37d2b4d29714b1019e24a11601" target="_blank" rel="noopener"><span class="mono">7a11da7</span><span class="sr"> (opens in a new tab)</span></a>, so each code link opens the lines shown, at that commit.</p>
+        <p><b>Stage numbers</b> are the run script’s: its Stages&nbsp;4 and&nbsp;5 are this page’s Stages&nbsp;1 and&nbsp;2.</p>
+      </div>
     </div>
-    <div class="cm rv" id="codemap" style="margin-top:26px"></div>
+    <div class="card trace rv">
+      <div class="card-head"><div><h3 class="card-title">From the target to the logit</h3><p class="card-sub">Six steps, quoted from four files of the repository. Shapes: <span class="nw">b chunks</span> · <span class="nw">T = 512 positions</span> · <span class="nw">n = <span class="math" data-tex="|\mathcal{L}|">|𝓛|</span> labels</span>.</p></div></div>
+      <div class="tr">
+        <div class="tr-grp" role="group" aria-label="Stage 3, the target">
+          <p class="tr-gh" aria-hidden="true"><span class="tag mig">Stage&nbsp;3 · the target</span></p>
+          <ol class="tr-steps" role="list">
+            <li class="tr-step" id="code-1"><span class="nb">1</span>
+              <div class="tr-idea"><h4 class="tr-t">Measure a token’s relevance</h4>
+                <div class="eq-m tall"><span class="math math-d" data-tex="r_{v,l}=\dfrac{I_{v,l}}{H_v+H_l-I_{v,l}+\varepsilon}"><i>r</i><sub><i>v</i>,<i>l</i></sub> = <i>I</i><sub><i>v</i>,<i>l</i></sub> / (<i>H</i><sub><i>v</i></sub> + <i>H</i><sub><i>l</i></sub> − <i>I</i><sub><i>v</i>,<i>l</i></sub> + ε)</span></div></div>
+              <div class="tr-code"><!-- cx:c1 -->
+              <div class="cx" style="--cxd:4" role="group" aria-label="Code: scripts/bootl2r.py, line 1004">
+                <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/bootl2r.py#L1004-L1004" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">scripts/</span><b>bootl2r.py</b></span><span class="cx-where">L1004<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+                <pre class="cx-pre" data-indent="4"><code><span class="cx-l" data-n="1004" style="--cxi:0">info_jaccard = I_TL / (<wbr>H_T.<wbr>unsqueeze(<wbr>-1) + H_L.<wbr>unsqueeze(<wbr>0) - I_TL + eps)</span></code></pre>
+              </div>
+              <!-- /cx:c1 -->
+                <p class="tr-n"><i>I</i> is the mutual information the calculator above computes. The code divides it by the joint entropy of token and label and names the ratio <span class="mono">info_jaccard</span>, which lies between 0 and&nbsp;1.</p></div></li>
+          </ol>
+        </div>
+        <div class="tr-grp" role="group" aria-label="Stage 4, plant: Stage 1 on this page">
+          <p class="tr-gh" aria-hidden="true"><span class="tag">Stage&nbsp;4 · plant</span><span class="tag-eq">Stage&nbsp;1 on this page</span></p>
+          <ol class="tr-steps" role="list" start="2">
+            <li class="tr-step" id="code-2"><span class="nb">2</span>
+              <div class="tr-idea"><h4 class="tr-t">Grade each label’s tokens</h4>
+                <div class="eq-m"><span class="math math-d" data-tex="g_{v,l}=101-\big|\{k:\ \beta_{k,l}&lt;\rho_{v,l}\}\big|"><i>g</i><sub><i>v</i>,<i>l</i></sub> = 101 − |{<i>k</i> : β<sub><i>k</i>,<i>l</i></sub> &lt; ρ<sub><i>v</i>,<i>l</i></sub>&thinsp;}|</span></div></div>
+              <div class="tr-code"><!-- cx:c2 -->
+              <div class="cx" style="--cxd:3" role="group" aria-label="Code: scripts/learning2rank.py, lines 738 and 743 to 745">
+                <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/learning2rank.py#L738-L745" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">scripts/</span><b>learning2rank.py</b></span><span class="cx-where">L738, 743–745<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+                <pre class="cx-pre" data-indent="4"><code><span class="cx-l" data-n="738" style="--cxi:0">bins = torch.<wbr>quantile(<wbr><span class="nw">data[:, :, -1]</span>, qnts, dim=1)</span><span class="cx-gap"><span class="sr">lines 739 to 742 not shown</span></span><span class="cx-l" data-n="743" style="--cxi:0">relv_scores = bins.<wbr>shape[0] - torch.<wbr>searchsorted(</span><span class="cx-l" data-n="744" style="--cxi:4">    bins.<wbr>T, <span class="nw">data[:, :, -1]</span>, <span class="nw">right=False</span></span><span class="cx-l" data-n="745" style="--cxi:0">)</span></code></pre>
+              </div>
+              <!-- /cx:c2 -->
+                <p class="tr-n"><i>ρ</i> is the token’s place when the label ranks the vocabulary by <i>r</i> (0 is the top). The <i>β</i> are 101 quantiles of those places, 100 of them <span class="nw">log-spaced</span>: the top token gets 101, the last&nbsp;1.</p></div></li>
+            <li class="tr-step" id="code-3"><span class="nb">3</span>
+              <div class="tr-idea"><h4 class="tr-t">Score a token against a label</h4>
+                <div class="eq-m"><span class="math math-d" data-tex="s_{t,l}=\mathbf{h}_t^{\top}\mathbf{q}_l"><i>s</i><sub><i>t</i>,<i>l</i></sub> = <b>h</b><sub><i>t</i></sub> · <b>q</b><sub><i>l</i></sub></span></div></div>
+              <div class="tr-code"><!-- cx:c3 -->
+              <div class="cx" style="--cxd:3" role="group" aria-label="Code: xcube/l2r/models/core.py, lines 705 to 707">
+                <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/xcube/l2r/models/core.py#L705-L707" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">xcube/l2r/models/</span><b>core.py</b></span><span class="cx-where">L705–707<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+                <pre class="cx-pre" data-indent="8"><code><span class="cx-l" data-n="705" style="--cxi:0">predicted_relevance_scores = torch.<wbr>bmm(</span><span class="cx-l" data-n="706" style="--cxi:4">    hidden_states, label_queries.<wbr>transpose(<wbr>1, 2)</span><span class="cx-l" data-n="707" style="--cxi:0">)  <span class="c"><span class="nw"># Shape:</span> (<wbr>batch_size, <span class="nw">max_len, n)</span></span></span></code></pre>
+              </div>
+              <!-- /cx:c3 -->
+                <p class="tr-n">The planted score: the LLM’s last hidden state at a position, times the label’s query. Shape <span class="nw">(b, T, n)</span>.</p></div></li>
+            <li class="tr-step tr-multi" id="code-4"><span class="nb">4</span>
+              <div class="tr-idea"><h4 class="tr-t">Learn to rank tokens by their grades</h4>
+                <div class="eq-m tall"><span class="math math-d" data-tex="\hat{\pi}_t=1+\sum_{u\neq t}\sigma\big(10\,(s_u-s_t)\big)">π̂<sub><i>t</i></sub> = 1 + Σ<sub><i>u</i>≠<i>t</i></sub> σ(10 (<i>s</i><sub><i>u</i></sub> − <i>s</i><sub><i>t</i></sub>))</span></div></div>
+              <div class="tr-code"><!-- cx:c4a -->
+              <div class="cx" style="--cxd:3" role="group" aria-label="Code: xcube/l2r/models/core.py, line 189">
+                <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/xcube/l2r/models/core.py#L189-L288" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">xcube/l2r/models/</span><b>core.py</b></span><span class="cx-where">L189, 205, 288<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+                <pre class="cx-pre" data-indent="4"><code><span class="cx-l" data-n="189" style="--cxi:0">batch_hat_pis = get_approx_ranks(<wbr>batch_preds, alpha=alpha, gpu=gpu)</span></code></pre>
+              </div>
+              <!-- /cx:c4a --></div>
+              <div class="tr-idea r2"><div class="eq-m tall"><span class="math math-d" data-tex="\textsf{DCG}=\sum_{t}\dfrac{\htmlClass{c-mig}{g_t}}{\log_2\!\big(1+\hat{\pi}_t\big)}">DCG = Σ<sub><i>t</i></sub> <span class="c-mig"><i>g</i><sub><i>t</i></sub></span> / log<sub>2</sub>(1 + π̂<sub><i>t</i></sub>)</span></div></div>
+              <div class="tr-code r2"><!-- cx:c4b -->
+              <div class="cx" style="--cxd:3" role="group" aria-label="Code: xcube/l2r/models/core.py, line 205">
+                <pre class="cx-pre" data-indent="4"><code><span class="cx-l" data-n="205" style="--cxi:0">batch_dcg = torch.<wbr>sum(<wbr>torch.<wbr>div(<wbr>batch_gains, torch.<wbr>log2(<wbr>batch_hat_pis + 1)), dim=1)</span></code></pre>
+              </div>
+              <!-- /cx:c4b --></div>
+              <div class="tr-idea r3"><div class="eq-m tall"><span class="math math-d" data-tex="\mathcal{L}_{\textsf{plant}}=-\dfrac{1}{b\,n}\sum_{\textsf{rows}}\dfrac{\textsf{DCG}}{Z}"><i>L</i><sub>plant</sub> = −(1 / <i>bn</i>) Σ<sub>rows</sub> DCG / <i>Z</i></span></div></div>
+              <div class="tr-code r3"><!-- cx:c4c -->
+              <div class="cx" style="--cxd:3" role="group" aria-label="Code: xcube/l2r/models/core.py, line 288">
+                <pre class="cx-pre" data-indent="4"><code><span class="cx-l" data-n="288" style="--cxi:0">return -total_ndcg_sum / total_rows</span></code></pre>
+              </div>
+              <!-- /cx:c4c -->
+                <p class="tr-n"><span class="math" data-tex="\hat{\pi}">π̂</span> is a smooth rank of the scores (<span class="mono">alpha</span> is 10). DCG discounts each grade (<span class="mono">batch_gains</span>) by it. One row per chunk and label; <i>Z</i> is a <span class="nw">per-row</span> constant computed from the grades.</p>
+                <p class="tr-n">The repository also keeps a pairwise LambdaRank form of the planting loss, in its xcube pipeline: <a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/xcube/l2r/gradients.py#L76-L104" target="_blank" rel="noopener"><span class="mono">gradients.py</span>, lines&nbsp;76–104<span class="sr"> (opens in a new tab)</span></a>.</p></div></li>
+          </ol>
+        </div>
+        <div class="tr-grp" role="group" aria-label="Stage 5, fine-tune: Stage 2 on this page">
+          <p class="tr-gh" aria-hidden="true"><span class="tag">Stage&nbsp;5 · <span class="nw">fine-tune</span></span><span class="tag-eq">Stage&nbsp;2 on this page</span></p>
+          <ol class="tr-steps" role="list" start="5">
+            <li class="tr-step" id="code-5"><span class="nb">5</span>
+              <div class="tr-idea"><h4 class="tr-t">Turn planted scores into attention</h4>
+                <div class="eq-m tall"><span class="math math-d" data-tex="\alpha_{l,t}=\dfrac{e^{\,s_{t,l}}}{\sum_{u=1}^{T}e^{\,s_{u,l}}}">α<sub><i>l</i>,<i>t</i></sub> = exp(<i>s</i><sub><i>t</i>,<i>l</i></sub>) / Σ<sub><i>u</i></sub> exp(<i>s</i><sub><i>u</i>,<i>l</i></sub>)</span></div></div>
+              <div class="tr-code"><!-- cx:c5 -->
+              <div class="cx" style="--cxd:4" role="group" aria-label="Code: scripts/multilabel_classify.py, lines 1959 and 1998">
+                <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/multilabel_classify.py#L1959-L1998" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">scripts/</span><b>multilabel_classify.py</b></span><span class="cx-where">L1959, 1998<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+                <pre class="cx-pre" data-indent="12"><code><span class="cx-l" data-n="1959" style="--cxi:0">attn_weights = outputs["logits"]  <span class="c"><span class="nw"># Shape:</span> (<wbr>batch_size, <span class="nw">max_len, n)</span></span></span><span class="cx-gap"><span class="sr">lines 1960 to 1997 not shown</span></span><span class="cx-l" data-n="1998" style="--cxi:4">    attn_weights = torch.<wbr>softmax(<wbr>attn_weights, dim=1)  <span class="c"><span class="nw"># Shape:</span> (<wbr>batch_size, <span class="nw">max_len, n)</span></span></span></code></pre>
+              </div>
+              <!-- /cx:c5 -->
+                <p class="tr-n">Here <span class="mono">outputs["logits"]</span> is step&nbsp;3’s planted score, and the PLANT classifier attends with it: a softmax over the chunk’s positions turns those raw scores into weights.</p></div></li>
+            <li class="tr-step" id="code-6"><span class="nb">6</span>
+              <div class="tr-idea"><h4 class="tr-t">Attend, then read out a logit</h4>
+                <div class="eq-m tall"><span class="math math-d" data-tex="\mathbf{o}_l=\sum_{t}\alpha_{l,t}\,\mathbf{h}_t"><b>o</b><sub><i>l</i></sub> = Σ<sub><i>t</i></sub> α<sub><i>l</i>,<i>t</i></sub> <b>h</b><sub><i>t</i></sub></span></div>
+                <div class="eq-m"><span class="math math-d" data-tex="z_l=\mathbf{w}^{\top}\textsf{Pool}\big(\mathbf{a}_l+\mathbf{m}_l\odot\mathbf{o}_l\big)+c"><i>z</i><sub><i>l</i></sub> = <b>w</b> · Pool(<b>a</b><sub><i>l</i></sub> + <b>m</b><sub><i>l</i></sub> ⊙ <b>o</b><sub><i>l</i></sub>) + <i>c</i></span></div></div>
+              <div class="tr-code"><!-- cx:c6 -->
+              <div class="cx" style="--cxd:4" role="group" aria-label="Code: scripts/multilabel_classify.py, lines 2002 to 2005 and 2075">
+                <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/multilabel_classify.py#L2002-L2075" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">scripts/</span><b>multilabel_classify.py</b></span><span class="cx-where">L2002–2005, 2075<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+                <pre class="cx-pre" data-indent="12"><code><span class="cx-l" data-n="2002" style="--cxi:4">    attn_weights = attn_weights.<wbr>transpose(<wbr>1, 2)  <span class="c"><span class="nw"># Shape:</span> (<wbr>batch_size, <span class="nw">n, max_len)</span></span></span><span class="cx-l" data-n="2003" style="--cxi:4">    attn_output = torch.<wbr>bmm(</span><span class="cx-l" data-n="2004" style="--cxi:8">        attn_weights, hidden_states</span><span class="cx-l" data-n="2005" style="--cxi:4">    )  <span class="c"><span class="nw"># Shape:</span> (<wbr>batch_size, <span class="nw">n, hidden_size)</span></span></span><span class="cx-gap"><span class="sr">lines 2006 to 2074 not shown</span></span><span class="cx-l" data-n="2075" style="--cxi:0">logits = readout(<wbr>boost_add, attn_output, boost_mul, self.<wbr>pooling, self.<wbr>classifier)</span></code></pre>
+              </div>
+              <!-- /cx:c6 -->
+                <p class="tr-n">The readout, two boost vectors per label and one linear layer, is the only part that starts fresh.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="sub" id="code-changes">
+      <div class="prose rv">
+        <span class="tag neutral">In practice</span>
+        <h3>What changes in your training loop</h3>
+        <p>PLANT adds two steps before a <span class="nw">label-attention</span> classifier’s LoRA <span class="nw">fine-tune</span>, then builds it on the planted model.</p>
+      </div>
+      <ol class="runmap rv" role="list" aria-label="The five stages of the repository’s run script">
+        <li><span class="tag neutral"><span class="st">Stage&nbsp;</span>1 · adapt the LLM</span></li>
+        <li><span class="tag neutral"><span class="st">Stage&nbsp;</span>2 · the baseline</span></li>
+        <li><span class="tag mig"><span class="st">Stage&nbsp;</span>3 · the target</span></li>
+        <li><span class="tag"><span class="st">Stage&nbsp;</span>4 · plant</span></li>
+        <li><span class="tag"><span class="st">Stage&nbsp;</span>5 · fine-tune</span></li>
+      </ol>
+      <div class="practice rv">
+        <div><b>Add · Stage&nbsp;3, the target</b>Stage&nbsp;3 reads the training documents, their labels, the label list that Stage&nbsp;2 writes (<span class="mono">labels_partition.json</span>) and the tokenizer, and writes each label’s ranking of the vocabulary.</div>
+        <div><b>Add · Stage&nbsp;4, a planting run</b>Planting is itself a PEFT run. Stage&nbsp;4 loads the base LLM in <span class="nw">4-bit</span> NF4, adds a LoRA with <span class="mono">get_peft_model</span> (r&nbsp;16; q, k, v, o) and trains it with one query vector per label, under the ranking loss.</div>
+        <div><b>Change · Stage&nbsp;5, the <span class="nw">fine-tune</span></b>Stage&nbsp;5 runs the baseline’s script on the planted model. The script builds the PLANT classifier on it: its attention is the planted score (steps&nbsp;5 and&nbsp;6), and the planted queries and LoRA keep training. Loss, optimizer settings and the number of epochs (<span class="mono">EP_CLS</span>) are the baseline’s.</div>
+      </div>
+      <!-- cx:sw -->
+      <div class="cx" style="--cxd:4" role="group" aria-label="Code: scripts/multilabel_classify.py, lines 2114, 2116, 2117 and 2119">
+        <p class="cx-head"><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/multilabel_classify.py#L2114-L2119" target="_blank" rel="noopener"><span class="cx-path"><span class="cx-dir">scripts/</span><b>multilabel_classify.py</b></span><span class="cx-where">L2114, 2116–2117, 2119<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="sr"> on GitHub (opens in a new tab)</span></a></p>
+        <pre class="cx-pre" data-indent="4"><code><span class="cx-l" data-n="2114" style="--cxi:0">if hasattr(<wbr>base_model.<wbr>config, 'model_type') and base_model.<wbr>config.<wbr>model_type == '<mark class="cx-d new">ltr_model</mark>':</span><span class="cx-gap"><span class="sr">line 2115 not shown</span></span><span class="cx-l" data-n="2116" style="--cxi:4">    return adopt_device_map(<wbr><mark class="cx-d new">MultilabelICD<wbr>PlantClassifier</mark>(<wbr>base_model, num_labels, label_partition=<wbr>label_partition), base_model)</span><span class="cx-l" data-n="2117" style="--cxi:0">else:</span><span class="cx-gap"><span class="sr">line 2118 not shown</span></span><span class="cx-l" data-n="2119" style="--cxi:4">    return adopt_device_map(<wbr><mark class="cx-d">MultilabelICDClassifier</mark>(<wbr>base_model, num_labels), base_model)</span></code></pre>
+      </div>
+      <!-- /cx:sw -->
+      <p class="note cw-cap rv">The model a run loads picks its classifier. Stage&nbsp;4 saves a model of type <span class="mono">ltr_model</span>, so Stage&nbsp;5 gets the PLANT classifier; any other model gets the baseline classifier.</p>
+      <div class="cw-run rv" id="code-run">
+        <h4 class="cw-run-h">Run it</h4>
+        <ul role="list">
+          <li><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/README.md#quick-start" target="_blank" rel="noopener">Quick start<span class="sr"> (opens in a new tab)</span></a>: <span class="mono nw">pytest -m smoke</span> runs the five stages on CPU, and <a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/run_codiesp.sh#L79-L160" target="_blank" rel="noopener"><span class="mono">scripts/run_codiesp.sh</span><span class="sr"> (opens in a new tab)</span></a> reproduces CodiEsp in about 85&nbsp;minutes per seed on one H100.</li>
+          <li><a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/README.md#use-plant-on-your-own-data" target="_blank" rel="noopener">Use PLANT on your own data<span class="sr"> (opens in a new tab)</span></a>: one CSV (<span class="mono">text</span>, <span class="mono">labels</span> joined by <span class="mono">;</span>, <span class="mono">split</span>), then <span class="mono nw">run_eurlex57k.sh</span>. It sets <span class="mono nw">MIG=train</span>: the default target of <span class="mono nw">run_codiesp.sh</span> borrows across code prefixes (<a href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/scripts/build_mig_override.py#L95-L125" target="_blank" rel="noopener"><span class="mono">build_mig_override.py</span><span class="sr"> (opens in a new tab)</span></a>), so it needs prefix codes like <span class="nw">ICD-10</span>’s.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cw-out rv">
+      <a class="btn small" href="https://github.com/deb-official/plant" target="_blank" rel="noopener">Repository<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (opens in a new tab)</span></a>
+      <a class="btn small" href="https://github.com/deb-official/plant/blob/7a11da7575bb0d37d2b4d29714b1019e24a11601/docs/pipeline.md" target="_blank" rel="noopener"><span><span class="nw">Concept-to-code</span> table</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (opens in a new tab)</span></a>
+    </p>
   </div>
 </section>
 
@@ -653,7 +786,6 @@
      If site.js cannot load, the onerror handler drops the "js" class so the page is not left blank. -->
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/attention_data.js"></script>
-<script defer src="assets/js/codemap.js"></script>
 <script defer src="assets/js/site.js" onerror="document.documentElement.classList.remove('js')"></script>
 <script defer src="assets/vendor/katex/katex.min.js" id="katex-js" onerror="this.dataset.failed=1"></script>
 </body>
