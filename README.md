@@ -45,7 +45,7 @@ Pushing to `main` publishes the site, usually within a few minutes.
 ## File map
 
 ```
-index.html            Home: hero, news, research, publications, talks, path, about, contact
+index.html            Home: hero, news, research, publications, talks, earlier work, path, about, contact
 research.html         Research in more depth: the problem, the approach, full publication entries with BibTeX
 404.html              Not-found page (GitHub Pages serves it for unknown URLs; it uses root-relative paths)
 plant/                The PLANT project page and its media (separate mini-site; this site only links to it)

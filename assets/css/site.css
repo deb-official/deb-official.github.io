@@ -921,7 +921,7 @@ html.menu-open { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px); 
 .fig[data-planted] .pfig .planted { stroke: var(--c-green); stroke-width: 2.8; }
 .pfig .planted { transition: stroke var(--dur-3), stroke-width var(--dur-3); }
 
-/* 13 Talks, Path, About, Contact ------------------------------------------- */
+/* 13 Talks, Earlier work, Path, About, Contact ----------------------------- */
 .talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
 .talk + .talk { margin-top: var(--section-y); padding-top: var(--section-y); border-top: 1px solid var(--line); }
 .talk__head { display: grid; gap: .5rem; }
@@ -973,6 +973,19 @@ html.menu-open { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px); 
 .poster-card__img img { width: 100%; }
 .talk__links { display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; }
 @media (min-width: 52em) { .talk__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+/* Earlier work: dated projects, one under the other on phones and two across from 52em. */
+.earlier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.earlier__item { display: grid; gap: .6rem; align-content: start; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.earlier__item:first-child { border-top: 0; padding-top: 0; }
+.earlier__item:last-child { padding-bottom: 0; }
+.earlier__when { font: 450 var(--fs-small)/1.6 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.earlier__title { font: 450 var(--fs-h3)/1.15 var(--font-display); letter-spacing: -.015em; text-wrap: balance; }
+.earlier__text { color: var(--ink-2); max-width: 36rem; }
+.earlier__with { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); max-width: 36rem; }
+@media (min-width: 52em) {
+  .earlier { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .earlier__item { padding-block: 0; border-top: 0; }
+}
 .path { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .stop { position: relative; display: grid; gap: .15rem; padding: 0 0 1.75rem 1.75rem; }
 .stop::before { content: ""; position: absolute; inset-inline-start: .28rem; inset-block: .5rem -.5rem; width: 1px; background: var(--line-2); }
@@ -1154,7 +1167,7 @@ html.has-dialog { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px);
   .section__grid, .pubs, .pub, .pub__block, .pub__summary, .results { display: block; }
   .pubs > * + *, .pub > * + *, .pub__block > * + *, .pub__summary > * + * { margin-top: 1.25rem; }
   .section__head { position: static; margin-bottom: .75rem; break-after: avoid; }
-  .theme, .stop, .news__item, .result, .pub__tldr, .pub__limit, .facts > div, figure, .pub > header, .pub__actions, .talk, .talk__head, .talk__links, .mfig__panel, .steps > li { break-inside: avoid; }
+  .theme, .stop, .news__item, .result, .pub__tldr, .pub__limit, .facts > div, figure, .pub > header, .pub__actions, .talk, .talk__head, .talk__links, .earlier__item, .mfig__panel, .steps > li { break-inside: avoid; }
   .pub > header, .pub__block h4 { break-after: avoid; }
   .contact > div:first-child { break-inside: avoid; }
   figure[data-figure="mistill-full"] { break-inside: auto; }
