@@ -263,14 +263,16 @@ There are three groups of profile links:
 
 - the icon row of the hero (`<ul class="social">` in `index.html`, right after the hero text in the source; shown
   under the plate on phones and under the buttons from 48em): GitHub, Google Scholar, LinkedIn, X;
-- the Contact section of `index.html`: the same four in `<ul class="elsewhere">`, then a "Personal" label and a
-  second list with Facebook and Instagram;
+- the Contact section of `index.html`: the same four plus Semantic Scholar (after Google Scholar) in
+  `<ul class="elsewhere">`, then a "Personal" label and a second list with Facebook and Instagram;
 - a text row in the footer of all three pages: the same four and "Email" (a link to the Contact section).
 
-Facebook and Instagram appear only in the "Personal" list of the Contact section. Every profile link carries
-`rel="noopener me"` (it claims the profile as yours). To change a handle, edit its `href` and the `<small>` text,
-and the same URL in the JSON-LD `sameAs` list in the `<head>` of `index.html`. To drop a profile, delete its
-`<li>` and its `sameAs` entry (and the "Personal" label with its list if both personal links go).
+Semantic Scholar (`https://www.semanticscholar.org/author/1892981`, the claimed author page; the bare id survives a
+change of the display name) appears only in the Contact section, and Facebook and Instagram only in its "Personal"
+list. Every profile link carries `rel="noopener me"` (it claims the profile as yours). To change a handle, edit its
+`href` and the `<small>` text, and the same URL in the JSON-LD `sameAs` list in the `<head>` of `index.html`. To drop
+a profile, delete its `<li>` and its `sameAs` entry (and the "Personal" label with its list if both personal links
+go).
 
 ### Bio and "beyond research"
 
