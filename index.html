@@ -631,8 +631,9 @@
     </section>
 
     <!-- ================================================================ EARLIER WORK
-         Dated projects from before PLANT, one <li class="earlier__item"> each. Both are unpublished joint work, so
-         neither carries a link. -->
+         A one-paragraph lead that places the projects in the PhD (in date order, as on the resume), then dated
+         projects from before PLANT, one <li class="earlier__item"> each. Both are unpublished joint work, so neither
+         carries a link. -->
     <section class="section" id="earlier" aria-labelledby="earlier-title">
       <div class="wrap section__grid">
         <header class="section__head">
@@ -640,17 +641,18 @@
           <h2 class="section__title" id="earlier-title">Earlier work</h2>
         </header>
         <div class="section__body">
+          <p class="prose earlier__lead" data-reveal>My PhD began in theoretical computer science at the University of Illinois Chicago in 2017, and I transferred to Northeastern in 2019. These two projects are from <span class="nowrap">2019&ndash;2020</span>; in <span class="nowrap">2020&ndash;21</span> I switched to AI.</p>
           <ul class="earlier" role="list" data-reveal>
             <li class="earlier__item">
               <p class="earlier__when">2019&ndash;2020</p>
               <h3 class="earlier__title">Data valuation for recommender systems with Shapley values</h3>
-              <p class="earlier__text">How much is each user&rsquo;s data worth to a recommender system? We estimated each user&rsquo;s contribution to recommendation accuracy on a movie-ratings dataset with the Shapley value from cooperative game theory, for kNN and SVD-based recommenders. Computing it exactly is intractable, so we proposed a multi-stage approximation (clustering, dimensionality reduction, importance sampling) whose estimates agreed with a Monte Carlo baseline for both recommenders. Simple heuristics, such as rewarding users by the number of ratings they gave, were inaccurate.</p>
+              <p class="earlier__text">We used the Shapley value to estimate each user&rsquo;s contribution to the accuracy of kNN and SVD-based recommenders on a movie-ratings dataset. Exact computation is intractable, so we proposed a multi-stage approximation (clustering, dimensionality reduction, importance sampling) that agreed with a Monte Carlo baseline. Simple heuristics, such as rewarding users by the number of ratings they gave, were inaccurate.</p>
               <p class="earlier__with">With Ravi Sundaram (Northeastern University) and collaborators at IMDEA Networks. RecSys&nbsp;2020 submission; not accepted.</p>
             </li>
             <li class="earlier__item">
               <p class="earlier__when">2019&ndash;2020</p>
               <h3 class="earlier__title">Polygon simplification under the Fréchet distance</h3>
-              <p class="earlier__text">Computational geometry. Approximation algorithms that replace a polygon with one of fewer vertices that stays within a given Fréchet distance of it, as a step toward clustering polygons. The approach maps a tree-like polygon to its medial-axis tree, simplifies the tree with a caterpillar decomposition, and rebuilds a simpler polygon from it, with bicriteria guarantees on size and distance.</p>
+              <p class="earlier__text">Computational geometry. Approximation algorithms that replace a polygon with one of fewer vertices that stays within a given Fréchet distance of it, as a step toward clustering polygons. For a tree-like polygon, the approach simplifies its medial-axis tree with a caterpillar decomposition and rebuilds a simpler polygon, with bicriteria guarantees on size and distance.</p>
               <p class="earlier__with">With Anastasios (Tasos) Sidiropoulos (University of Illinois Chicago) and two co-authors. Unpublished draft.</p>
             </li>
           </ul>
@@ -693,7 +695,7 @@
               <p class="stop__years">2019&ndash;present</p>
               <h3 class="stop__place">Northeastern University</h3>
               <p class="stop__role">PhD, Computer Science</p>
-              <p class="stop__note">Khoury College of Computer Sciences, Boston. Advised by Ravi Sundaram in 2019&ndash;2020, then by Javed A.&nbsp;Aslam, and later also by Byron C.&nbsp;Wallace.</p>
+              <p class="stop__note">Khoury College of Computer Sciences, Boston. Advised by Ravi Sundaram in <span class="nowrap">2019&ndash;2020</span>, then by Javed A.&nbsp;Aslam, and later also by Byron C.&nbsp;Wallace.</p>
             </li>
           </ol>
         </div>
