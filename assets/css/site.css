@@ -974,7 +974,7 @@ html.menu-open { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px); 
 .talk__links { display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; }
 @media (min-width: 52em) { .talk__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
 /* Earlier work: a one-paragraph lead, then dated projects, one under the other on phones and two across from 52em. */
-.earlier__lead { margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
+.earlier__lead { margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2rem); text-wrap: pretty; }
 .earlier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .earlier__item { display: grid; gap: .6rem; align-content: start; padding-block: 1.75rem; border-top: 1px solid var(--line); }
 .earlier__item:first-child { border-top: 0; padding-top: 0; }
