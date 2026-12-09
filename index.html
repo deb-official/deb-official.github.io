@@ -36,12 +36,12 @@
   </script>
   <link rel="preload" href="assets/fonts/fraunces-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-09">
+  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-09b">
   <link rel="icon" href="assets/img/icons/icon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <script type="module" src="assets/js/site.js?v=2026-12-09"></script>
+  <script type="module" src="assets/js/site.js?v=2026-12-09b"></script>
   <link rel="canonical" href="https://debjyoti.org/">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Debjyoti">
@@ -590,10 +590,10 @@
               <h3 class="talk__title">Don&rsquo;t Pay Attention, PLANT It</h3>
               <p class="prose">Watch the five-minute talk recorded for NeurIPS 2026, or open the slides and the poster.</p>
               <!-- The poster's own page in the NeurIPS 2026 program (time, hall and board as NeurIPS lists them). -->
-              <a class="venue-link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">
-                <span class="venue-link__mark"><img src="assets/img/neurips-mark.svg" width="24" height="24" loading="lazy" decoding="async" alt=""></span>
-                <span class="venue-link__title">NeurIPS 2026 poster <span class="nowrap">page<span class="visually-hidden">,</span><svg class="icon icon--out" aria-hidden="true"><use href="#i-arrow-out"/></svg></span></span>
-                <span class="venue-link__meta"><b>neurips.cc</b><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap"><time datetime="2026-12-08T10:00+11:00">10:00</time>&ndash;<time datetime="2026-12-08T13:00+11:00">13:00</time>&nbsp;AEDT</span><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap">Hall&nbsp;1&ndash;4, #S4209</span></span>
+              <a class="link-card" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">
+                <span class="link-card__mark"><img src="assets/img/neurips-mark.svg" width="24" height="24" loading="lazy" decoding="async" alt=""></span>
+                <span class="link-card__title">NeurIPS 2026 poster <span class="nowrap">page<span class="visually-hidden">,</span><svg class="icon icon--out" aria-hidden="true"><use href="#i-arrow-out"/></svg></span></span>
+                <span class="link-card__meta"><b>neurips.cc</b><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap"><time datetime="2026-12-08T10:00+11:00">10:00</time>&ndash;<time datetime="2026-12-08T13:00+11:00">13:00</time>&nbsp;AEDT</span><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap">Hall&nbsp;1&ndash;4, #S4209</span></span>
                 <span class="visually-hidden"> (opens in a new tab)</span>
               </a>
             </header>
@@ -747,6 +747,19 @@
               <span class="status visually-hidden" role="status" aria-live="polite"></span>
             </p>
             <p class="contact__note"><span id="email-hint" data-requires-js>Tap or click the address to email me, or copy it. </span>I&rsquo;m based in Boston, MA, and my CV is available on request.</p>
+            <!-- The digital business card: its own repository (deb-official/card), served at /card/ (README, Business card). -->
+            <div class="card-promo">
+              <a class="link-card" href="https://debjyoti.org/card/" target="_blank" rel="noopener">
+                <span class="link-card__mark link-card__mark--app"><img src="favicon.svg" width="40" height="40" loading="lazy" decoding="async" alt=""></span>
+                <span class="link-card__title">Digital business <span class="nowrap">card<span class="visually-hidden">,</span><svg class="icon icon--out" aria-hidden="true"><use href="#i-arrow-out"/></svg></span></span>
+                <span class="link-card__meta"><b>debjyoti.org/card</b><span class="visually-hidden">,</span><span aria-hidden="true">&nbsp;&middot;</span> <span class="nowrap">My contact and links as QR&nbsp;codes</span></span>
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <figure class="card-promo__qr">
+                <img src="assets/img/card-qr.svg" width="112" height="112" loading="lazy" decoding="async" alt="QR code that opens debjyoti.org/card/">
+                <figcaption>Scan to open it on your phone</figcaption>
+              </figure>
+            </div>
           </div>
           <!-- Profiles. To change one, edit its href (and the handle in <small>). -->
           <div class="contact__profiles">
@@ -1017,7 +1030,7 @@
 
   <!-- The other two modules come last: they are deferred anyway, and placed here they do not compete with this page's
        HTML and CSS for a slow connection (site.js, in the <head>, still runs first). -->
-  <script type="module" src="assets/js/field.js?v=2026-12-09"></script>
-  <script type="module" src="assets/js/figures.js?v=2026-12-09"></script>
+  <script type="module" src="assets/js/field.js?v=2026-12-09b"></script>
+  <script type="module" src="assets/js/figures.js?v=2026-12-09b"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ Every page is complete without JavaScript; scripts only add enhancements.
 
 1. [Preview locally](#preview-locally)
 2. [File map](#file-map)
-3. [Everyday edits](#everyday-edits): news, publications, talks, profile links, bio, email
+3. [Everyday edits](#everyday-edits): news, publications, talks, profile links, business card, bio, email
 4. [Links: same tab or new tab](#links-same-tab-or-new-tab)
 5. [Shared header and footer](#shared-header-and-footer)
 6. [Design tokens](#design-tokens)
@@ -62,7 +62,7 @@ assets/js/site.js     Shared enhancements: theme, menu, dialogs, email, copy, up
                       focus in view
 assets/js/figures.js  The paper figures: playback, arrows, the enlarged figure in the dialog (index.html, research.html)
 assets/js/field.js    The hero dot field (index.html only)
-assets/img/           Portraits (WebP + JPEG), og.png, neurips-mark.svg, resized copies of the PLANT poster and talk frame
+assets/img/           Portraits (WebP + JPEG), og.png, neurips-mark.svg, card-qr.svg (the business card's QR code), resized copies of the PLANT poster and talk frame
 assets/img/icons/     PNG app icons
 assets/fonts/         Self-hosted WOFF2 fonts, README.md and OFL.txt (licenses)
 ```
@@ -252,7 +252,7 @@ second talk gets a hairline and spacing above it automatically.
 - Large images: put resized copies in `assets/img/` and list them in a `srcset` with an honest `sizes`
   (the PLANT poster has 480 and 800 px WebP copies, the talk's poster frame a 1280 px WebP copy).
 - Upcoming talks use the same `is-upcoming` / `data-until` pair as news.
-- Conference page: the PLANT talk's head ends with a `.venue-link` card, which links to the poster's own page in the
+- Conference page: the PLANT talk's head ends with a `.link-card` card, which links to the poster's own page in the
   NeurIPS 2026 program: the NeurIPS mark (`assets/img/neurips-mark.svg`), the domain (`neurips.cc`), the time and the
   hall and board as NeurIPS lists them. Copy it for another event's page, with that event's own details and link,
   and check them again on the event's page shortly before the event.
@@ -273,6 +273,20 @@ list. Every profile link carries `rel="noopener me"` (it claims the profile as y
 `href` and the `<small>` text, and the same URL in the JSON-LD `sameAs` list in the `<head>` of `index.html`. To drop
 a profile, delete its `<li>` and its `sameAs` entry (and the "Personal" label with its list if both personal links
 go).
+
+### Business card
+
+The digital business card is a site of its own: the repository `deb-official/card` (built from its `card.json`),
+served by GitHub Pages at https://debjyoti.org/card/. Change and publish it there. The Contact section links to it
+with a `.link-card` (the same component as the talk's conference card, with the site's app icon as its mark). On a
+screen with a mouse or trackpad, and in print, the link card has a QR code beside it, `assets/img/card-qr.svg`, so a
+visitor can open the card on their phone; phones and tablets skip it, since they cannot scan their own screen. The
+code is version 2 with error correction M, made with segno and checked by decoding it back. To remake it
+(`pip install segno`):
+
+```sh
+python3 -c "import segno; segno.make('https://debjyoti.org/card/', error='m', boost_error=True).save('assets/img/card-qr.svg', border=2, dark='#1C1815', light='#ffffff', xmldecl=False, nl=False, omitsize=True)"
+```
 
 ### Bio and "beyond research"
 
@@ -370,7 +384,7 @@ values; check h compares them with `:root`, so change a role colour in both plac
 | 22.5em–40em | The publication action row: the primary button alone, then at most four actions per row (wraps when text grows) |
 | 26em | The contact address steps down |
 | 30em | Result rows get their numeral column; the talk's event line no longer takes its own line |
-| 32em | The talk's conference card puts its domain, time and place on one line with dots (below: one per line, full width; below 16em the NeurIPS mark sits above the text) |
+| 32em | The link cards (the talk's conference card, the Contact section's business card) put their facts on one line with dots (below: one per line, full width; below 16em the mark sits above the text) |
 | 40em | Tablet: a wider plate; the eyebrows show their `.eyebrow__college` part ("Khoury College" on the home page, the name on the research page; phones drop it) |
 | 48em | Two-column hero, height-aware type and spacing (the eyebrows drop that part again until 64em); the record becomes a two-column table; tall tablets get a taller plate |
 | 50em | Full nav in the bar (below: the phone sheet, two columns on landscape phones) |
@@ -554,7 +568,7 @@ Things to know before editing them:
   count), and only on screens without reduced motion; a separate rule stops it under forced colours or a request for
   more contrast.
 - **Forced colours.** Backgrounds that carry data (bars, shaded rows, legend dots, the "chosen" marks) keep their
-  colours, and so do the light discs behind the NeurIPS mark (`.pub__mark`, `.venue-link__mark`), on which it shows.
+  colours, and so do the light discs behind the NeurIPS mark (`.pub__mark`, `.link-card__mark`), on which it shows.
 - **Print.** Light tokens whatever the theme (the print block repeats the light `--c-*` colours, and check h compares
   them); the wide PLANT drawing; no plate, glyphs, poster thumbnail or routed arrows; links in publications, talks and
   profiles print their address; summaries break only between rows; the publication blocks are block flow (above);
