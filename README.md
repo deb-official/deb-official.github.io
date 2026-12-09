@@ -536,16 +536,16 @@ Things to know before editing them:
   text spacing or on a landscape phone the key stays inside the plate. The column gap, `min(1.1rem, 4.9%)`, narrows
   only in captions under 359 px, so a 320 px phone still sets the key on one line at default spacing.
 - **Publications.** The summary is one column in source order on phones; from 52em grid areas put the TL;DR and the
-  limit left of the results (5:7) and the facts under both. On phones the action row is a flex row: `::before`
-  forces the line break after the primary button, each action is at least a quarter of the row (at most four per
-  row), and `::after` packs the last row to the start. The home cards' rows (`.pub__actions--cols`) keep four
-  aligned columns while the card is at least 19em wide in its own text size (a container query on `.pub`, so larger
-  text falls back to the wrapping row). Their column gap is 0: `space-between` gives the same positions, and the
-  spare room absorbs wider text spacing. MISTILL's row keeps the 0.5rem gap, because its "Code: coming soon" spans
+  limit left of the results (5:7) and the facts under both. On phones the action row is a flex row: `::before` forces
+  the line break after the primary button, each action is at least a quarter of the row (at most four per row), and
+  `::after` packs the last row to the start. The home cards' rows (`.pub__actions--cols`) keep four aligned columns
+  while the card is at least 19em wide in its own text size (a container query on `.pub`, so larger text falls back to
+  the wrapping row). Their column gap is 0: `space-between` gives the same positions, and the spare room absorbs wider
+  text spacing. A row with a "Code: coming soon" (`.action--soon`) keeps the 0.5rem gap, because that label spans
   three columns and sizes the third. A result's numeral column is at least 9.5rem; a wider numeral (only under
-  enlarged text spacing) widens its own row instead of running into the sentence. In print the publication blocks
-  are block flow (`.pubs`, `.pub`, `.pub__block`, `.pub__summary`, `.results`): Chromium does not grow a grid row
-  when an unbreakable item moves to the next page, so the next item printed over it.
+  enlarged text spacing) widens its own row instead of running into the sentence. In print the publication blocks are
+  block flow (`.pubs`, `.pub`, `.pub__block`, `.pub__summary`, `.results`): Chromium does not grow a grid row when an
+  unbreakable item moves to the next page, so the next item printed over it.
 - **BibTeX.** Shown exactly as written. `site.js` wraps each line in a span (`.is-wrapped`) for a hanging indent,
   and puts the citation key of the first line in an inline-block, so on a narrow phone that line breaks after its brace
   instead of inside the key; without JavaScript the box scrolls sideways.
