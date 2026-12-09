@@ -206,6 +206,7 @@ Notes:
 | Part | What to know |
 |---|---|
 | `.pub__actions` | Directly under the header. One primary `.btn`, then plain `.action` links. Each label carries the paper's name in a hidden span, so no two links on the page share a name. Remove links you do not have; never leave a dead one. On the home page keep `pub__actions--cols` (four aligned columns on phones, like the other cards); a row with a plain-text "Code: coming soon" (`.action--soon`) keeps its 0.5rem gap automatically. The research page's entries use plain `pub__actions` |
+| `.pub__posts` | Optional, right under the actions: the paper's own social posts as `.post-chip` pills (a brand mark in an ink circle and a noun label such as "X thread" or "LinkedIn post"; never a bare verb like "Post", which reads as a share button). Each hidden span names the paper, and so does the list's `aria-label`. PLANT's X pill is the poster-day thread, which quotes the full thread. Hidden in print |
 | `.pub__title` | The link's new-tab cue is `aria-describedby="cue-new-tab"` (one hidden span at the top of `<main>`), so the headings list stays clean |
 | `.pub__summary` | In this order: TL;DR, results, limit, facts. Phones read it so; from 52em the TL;DR and the limit sit left of the results and the facts run under both (two across) |
 | `.pub__limit` | The paper's own stated limit, quoted from its abstract |
@@ -381,7 +382,7 @@ values; check h compares them with `:root`, so change a role colour in both plac
 | 19.75em | The header keeps only the brand mark (narrow phones, large text) |
 | 21.9375em | Hero eyebrow and record lines step down to 12px |
 | 22em | The wordmark may take two tight lines instead of an ellipsis |
-| 22.5em–40em | The publication action row: the primary button alone, then at most four actions per row (wraps when text grows) |
+| 22.5em–40em | The publication action row: the primary button alone, then at most four actions per row (wraps when text grows). Below 22.5em the post pills (`.pub__posts`) take a little less air, so both share a line on a 320 px phone |
 | 26em | The contact address steps down |
 | 30em | Result rows get their numeral column; the talk's event line no longer takes its own line |
 | 32em | The link cards (the talk's conference card, the Contact section's business card) put their facts on one line with dots (below: one per line, full width; below 16em the mark sits above the text) |

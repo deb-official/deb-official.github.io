@@ -36,12 +36,12 @@
   </script>
   <link rel="preload" href="assets/fonts/fraunces-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-09b">
+  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-09c">
   <link rel="icon" href="assets/img/icons/icon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <script type="module" src="assets/js/site.js?v=2026-12-09b"></script>
+  <script type="module" src="assets/js/site.js?v=2026-12-09c"></script>
   <link rel="canonical" href="https://debjyoti.org/">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Debjyoti">
@@ -325,6 +325,10 @@
               <p class="news__text"><a class="link" href="#plant">PLANT</a> poster at <strong>NeurIPS 2026</strong>, Sydney <span class="nowrap">(<a class="link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">Poster Session&nbsp;1<span class="visually-hidden">, its page on the NeurIPS site (opens in a new tab)</span></a>).</span></p>
             </li>
             <li class="news__item">
+              <time class="news__date" datetime="2026-12-07">Dec 7, 2026</time>
+              <p class="news__text">Released the code for <a class="link" href="#mistill">MISTILL</a> on <a class="link" href="https://github.com/deb-official/mistill" target="_blank" rel="noopener">GitHub<span class="visually-hidden">, the repository of MISTILL (opens in a new tab)</span></a>.</p>
+            </li>
+            <li class="news__item">
               <time class="news__date" datetime="2026-11">Nov 2026</time>
               <p class="news__text">Updated the <a class="link" href="#mistill">MISTILL</a> preprint (<a class="link" href="https://arxiv.org/abs/2606.06840" target="_blank" rel="noopener">arXiv v6<span class="visually-hidden"> page of MISTILL (opens in a new tab)</span></a>): a rewritten main text and two new pre-registered controls.</p>
             </li>
@@ -336,14 +340,14 @@
               <time class="news__date" datetime="2026-09">Sep 2026</time>
               <p class="news__text">PLANT accepted to <strong>NeurIPS 2026</strong> (Main Track).</p>
             </li>
-            <li class="news__item">
-              <time class="news__date" datetime="2026-06">Jun 2026</time>
-              <p class="news__text">Posted &ldquo;Characterize Then Distill&rdquo; (MISTILL) on <a class="link" href="https://arxiv.org/abs/2606.06840" target="_blank" rel="noopener">arXiv<span class="visually-hidden"> page of MISTILL (opens in a new tab)</span></a>.</p>
-            </li>
           </ul>
           <details class="more">
             <summary><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="when-closed">Earlier news</span><span class="when-open">Hide earlier news</span></summary>
             <ul class="news" role="list">
+              <li class="news__item">
+                <time class="news__date" datetime="2026-06">Jun 2026</time>
+                <p class="news__text">Posted &ldquo;Characterize Then Distill&rdquo; (MISTILL) on <a class="link" href="https://arxiv.org/abs/2606.06840" target="_blank" rel="noopener">arXiv<span class="visually-hidden"> page of MISTILL (opens in a new tab)</span></a>.</p>
+              </li>
               <li class="news__item">
                 <time class="news__date" datetime="2024-10">Oct 2024</time>
                 <p class="news__text">First posted PLANT on <a class="link" href="https://arxiv.org/abs/2410.23066" target="_blank" rel="noopener">arXiv<span class="visually-hidden"> page of PLANT (opens in a new tab)</span></a>.</p>
@@ -440,6 +444,11 @@
               <button class="action" type="button" data-dialog-open="dlg-cite-plant" data-requires-js><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX<span class="visually-hidden"> for PLANT</span></button>
               <a class="action" href="research.html#plant-bibtex" data-nojs-only><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX<span class="visually-hidden"> for PLANT</span></a>
             </div>
+            <!-- The paper's own posts (README, Publications). X: the poster-day thread, which quotes the full thread. -->
+            <ul class="pub__posts" role="list" aria-label="Posts about PLANT">
+              <li><a class="post-chip" href="https://x.com/debjyotisaharoy/status/2130052227821982150" target="_blank" rel="noopener"><span class="post-chip__mark"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-x"/></svg></span>X thread<svg class="icon icon--out" aria-hidden="true"><use href="#i-arrow-out"/></svg><span class="visually-hidden"> about PLANT (opens in a new tab)</span></a></li>
+              <li><a class="post-chip" href="https://www.linkedin.com/feed/update/urn:li:activity:7535462099234226176/" target="_blank" rel="noopener"><span class="post-chip__mark"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-linkedin"/></svg></span>LinkedIn post<svg class="icon icon--out" aria-hidden="true"><use href="#i-arrow-out"/></svg><span class="visually-hidden"> about PLANT (opens in a new tab)</span></a></li>
+            </ul>
             <div class="pub__summary">
               <p class="pub__tldr"><span class="pub__tldr-label">In one sentence<span class="visually-hidden">: </span></span>We plant label-specific attention before fine-tuning begins: a backbone-agnostic strategy for large label spaces that outperforms state-of-the-art methods, with the largest gains on rare labels.</p>
               <ul class="results" role="list" aria-label="Selected results">
@@ -1038,7 +1047,7 @@
 
   <!-- The other two modules come last: they are deferred anyway, and placed here they do not compete with this page's
        HTML and CSS for a slow connection (site.js, in the <head>, still runs first). -->
-  <script type="module" src="assets/js/field.js?v=2026-12-09b"></script>
-  <script type="module" src="assets/js/figures.js?v=2026-12-09b"></script>
+  <script type="module" src="assets/js/field.js?v=2026-12-09c"></script>
+  <script type="module" src="assets/js/figures.js?v=2026-12-09c"></script>
 </body>
 </html>

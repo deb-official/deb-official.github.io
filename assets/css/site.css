@@ -261,7 +261,7 @@ summary { cursor: pointer; }
 }
 @keyframes tag-blink-dot { 0%, 45%, 100% { opacity: 1; } 60%, 85% { opacity: .15; } }
 @keyframes tag-blink-label { 0%, 45%, 100% { opacity: 1; } 60%, 85% { opacity: .4; } }
-.btn:active, .action:active, .icon-btn:active, .social a:active, .elsewhere a:active, .plate__again:active, .media__play:active, .more > summary:active, .pub__abstract > summary:active, .link-card:active { opacity: .7; }
+.btn:active, .action:active, .icon-btn:active, .social a:active, .elsewhere a:active, .plate__again:active, .media__play:active, .more > summary:active, .pub__abstract > summary:active, .link-card:active, .post-chip:active { opacity: .7; }
 /* Out-specifies every hover rule (readable after a tap). */
 .btn[data-copied] { border-color: var(--c-green); color: var(--c-green); background: transparent; }
 .btn.btn--primary[data-copied] { background: var(--c-green); border-color: var(--c-green); color: var(--card); }
@@ -637,6 +637,28 @@ html.menu-open { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px); 
     .pub__actions--cols > .action { min-width: 0; }
     .pub__actions--cols > .action--soon { grid-column: span 3; }
   }
+}
+/* The paper's own posts (README, Publications): pills with a brand mark, close under the action row. */
+.pub__posts { display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin-top: -.5rem; }
+.post-chip {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 2.5rem; padding: .25rem .9rem .25rem .3rem;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none;
+  font: 550 var(--fs-small)/1.1 var(--font-sans); letter-spacing: -.005em;
+  transition: color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-2), transform var(--dur-2) var(--ease);
+}
+.post-chip__mark { display: grid; place-items: center; flex: none; width: 1.875rem; height: 1.875rem; border-radius: 50%; background: var(--ink); color: var(--card); }
+.post-chip__mark .icon { width: .875rem; height: .875rem; }
+.post-chip > .icon--out { width: .95em; height: .95em; margin-inline-start: -.2rem; color: var(--ink-3); transition: color var(--dur-1), transform var(--dur-2) var(--ease); }
+@media (pointer: coarse) { .post-chip { min-height: 2.75rem; } }
+/* Under 22.5em (a 320 px phone) a little less air, so the two pills still share a line. */
+@media (max-width: 22.49em) {
+  .pub__posts { column-gap: .5rem; }
+  .post-chip { gap: .45rem; padding-inline-end: .75rem; }
+  .post-chip__mark { width: 1.75rem; height: 1.75rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .post-chip:hover { color: var(--accent); border-color: var(--line-3); box-shadow: var(--shadow-1); transform: translateY(-1px); }
+  .post-chip:hover > .icon--out { color: var(--accent); transform: translate(1px, -1px); }
 }
 .pub__abstract { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .pub__abstract > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; list-style: none; font: 550 var(--fs-ui)/1 var(--font-sans); }
@@ -1171,7 +1193,7 @@ html.has-dialog { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px);
   }
   html { scroll-behavior: auto; }
   body { font-size: 10.5pt; background: #fff; }
-  .site-header, .skip-link, .plate, .hero__cta, .social, .fig__tools, .media, .media__note, .dialog, .more > summary, summary .icon, .site-footer__colophon, .site-footer__links, .research__more, [data-requires-js] { display: none !important; }
+  .site-header, .skip-link, .plate, .hero__cta, .social, .pub__posts, .fig__tools, .media, .media__note, .dialog, .more > summary, summary .icon, .site-footer__colophon, .site-footer__links, .research__more, [data-requires-js] { display: none !important; }
   .trace__arrow, .mfig__link { display: none !important; }
   .pfig--wide { display: block; } .pfig--tall, .theme__viz, .poster-card__img { display: none; }
   .js .fig.is-stepping .mfig[data-stepped] > .mfig__panel:not(.is-current) { display: block; }
