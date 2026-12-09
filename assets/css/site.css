@@ -973,13 +973,16 @@ html.menu-open { overflow: hidden; padding-inline-end: var(--scrollbar-w, 0px); 
 .poster-card__img img { width: 100%; }
 .talk__links { display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; }
 @media (min-width: 52em) { .talk__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
-/* Earlier work: a one-paragraph lead, then dated projects, one under the other on phones and two across from 52em. */
+/* Earlier work: a one-paragraph lead, then dated projects, one under the other on phones and two across from 52em.
+   The date line ends with the outcome after a slash, as in .talk__meta; under 30em the slash goes and the outcome
+   takes its own line. */
 .earlier__lead { margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2rem); text-wrap: pretty; }
 .earlier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .earlier__item { display: grid; gap: .6rem; align-content: start; padding-block: 1.75rem; border-top: 1px solid var(--line); }
 .earlier__item:first-child { border-top: 0; padding-top: 0; }
 .earlier__item:last-child { padding-bottom: 0; }
-.earlier__when { font: 450 var(--fs-small)/1.6 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.earlier__when { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font: 450 var(--fs-small)/1.6 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+@media (max-width: 29.99em) { .earlier__sep { display: none; } .earlier__outcome { flex-basis: 100%; } }
 .earlier__title { font: 450 var(--fs-h3)/1.15 var(--font-display); letter-spacing: -.015em; text-wrap: balance; }
 .earlier__text { color: var(--ink-2); max-width: 36rem; text-wrap: pretty; }
 .earlier__with { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); max-width: 36rem; }
