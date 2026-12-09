@@ -36,12 +36,12 @@
   </script>
   <link rel="preload" href="assets/fonts/fraunces-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-02">
+  <link rel="stylesheet" href="assets/css/site.css?v=2026-12-09">
   <link rel="icon" href="assets/img/icons/icon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <script type="module" src="assets/js/site.js?v=2026-12-02"></script>
+  <script type="module" src="assets/js/site.js?v=2026-12-09"></script>
   <link rel="canonical" href="https://debjyoti.org/">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Debjyoti">
@@ -85,7 +85,7 @@
         "inLanguage": "en",
         "mainEntity": { "@id": "https://debjyoti.org/#person" },
         "isPartOf": { "@id": "https://debjyoti.org/#website" },
-        "dateModified": "2026-12-07"
+        "dateModified": "2026-12-09"
       },
       {
         "@type": "Person",
@@ -312,9 +312,9 @@
         </header>
         <div class="section__body" data-reveal>
           <ul class="news" role="list">
-            <li class="news__item is-upcoming" data-until="2026-12-08T13:00:00+11:00">
+            <li class="news__item">
               <time class="news__date" datetime="2026-12-08">Dec 8, 2026</time>
-              <p class="news__text"><span class="tag" data-upcoming-tag><span class="tag__label">Upcoming</span><span class="visually-hidden">,</span></span><a class="link" href="#plant">PLANT</a> poster at <strong>NeurIPS 2026</strong>, Sydney <span class="nowrap">(<a class="link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">Poster Session&nbsp;1<span class="visually-hidden">, its page on the NeurIPS site (opens in a new tab)</span></a>).</span></p>
+              <p class="news__text"><a class="link" href="#plant">PLANT</a> poster at <strong>NeurIPS 2026</strong>, Sydney <span class="nowrap">(<a class="link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/153443" target="_blank" rel="noopener">Poster Session&nbsp;1<span class="visually-hidden">, its page on the NeurIPS site (opens in a new tab)</span></a>).</span></p>
             </li>
             <li class="news__item">
               <time class="news__date" datetime="2026-11">Nov 2026</time>
@@ -584,9 +584,9 @@
           <h2 class="section__title" id="talks-title">Talks <span class="nowrap">&amp; travel</span></h2>
         </header>
         <div class="section__body">
-          <article class="talk is-upcoming" data-until="2026-12-08T13:00:00+11:00" data-reveal>
+          <article class="talk" data-reveal>
             <header class="talk__head">
-              <p class="talk__meta"><span class="tag" data-upcoming-tag><span class="tag__label">Upcoming</span><span class="visually-hidden">,</span></span><span><time datetime="2026-12-08">Tue, Dec 8, 2026</time><span class="visually-hidden">,</span></span><span aria-hidden="true">/</span><span>Sydney<span class="visually-hidden">,</span></span><span class="talk__sep" aria-hidden="true">/</span><span class="talk__event">NeurIPS 2026, Poster Session 1</span></p>
+              <p class="talk__meta"><span><time datetime="2026-12-08">Tue, Dec 8, 2026</time><span class="visually-hidden">,</span></span><span aria-hidden="true">/</span><span>Sydney<span class="visually-hidden">,</span></span><span class="talk__sep" aria-hidden="true">/</span><span class="talk__event">NeurIPS 2026, Poster Session 1</span></p>
               <h3 class="talk__title">Don&rsquo;t Pay Attention, PLANT It</h3>
               <p class="prose">Watch the five-minute talk recorded for NeurIPS 2026, or open the slides and the poster.</p>
               <!-- The poster's own page in the NeurIPS 2026 program (time, hall and board as NeurIPS lists them). -->
@@ -630,11 +630,41 @@
       </div>
     </section>
 
-    <!-- ================================================================ PATH -->
-    <section class="section" id="path" aria-labelledby="path-title">
+    <!-- ================================================================ EARLIER WORK
+         A one-paragraph lead that places the projects in the PhD (in date order, as on the resume), then dated
+         projects from before PLANT, one <li class="earlier__item"> each, its outcome on the date line. Both are unpublished
+         joint work, so neither carries a link. -->
+    <section class="section" id="earlier" aria-labelledby="earlier-title">
       <div class="wrap section__grid">
         <header class="section__head">
           <p class="section__num" aria-hidden="true">05</p>
+          <h2 class="section__title" id="earlier-title">Earlier work</h2>
+        </header>
+        <div class="section__body">
+          <p class="prose earlier__lead" data-reveal>My PhD began in theoretical computer science at the University of Illinois Chicago in 2017, and I transferred to Northeastern in 2019. These two projects are from <span class="nowrap">2018&ndash;2020</span>. In <span class="nowrap">2020&ndash;21</span> I switched to NLP: <a href="#plant">PLANT</a> started on LSTM classifiers for clinical coding and was later extended to large language models.</p>
+          <ul class="earlier" role="list" data-reveal>
+            <li class="earlier__item">
+              <p class="earlier__when"><span>2019&ndash;2020<span class="visually-hidden">,</span></span><span class="earlier__sep" aria-hidden="true">/</span><span class="earlier__outcome">RecSys&nbsp;2020 submission, not accepted</span></p>
+              <h3 class="earlier__title">Data valuation for recommender systems with Shapley values</h3>
+              <p class="earlier__text">We used the Shapley value to estimate each user&rsquo;s contribution to the accuracy of kNN and SVD-based recommenders on a movie-ratings dataset. Exact computation is intractable, so we proposed a multi-stage approximation (clustering, dimensionality reduction, importance sampling) that agreed with a Monte Carlo baseline. Simple heuristics, such as rewarding users by the number of ratings they gave, were inaccurate.</p>
+              <p class="earlier__with">With Ravi Sundaram (Northeastern University) and collaborators at IMDEA Networks.</p>
+            </li>
+            <li class="earlier__item">
+              <p class="earlier__when"><span>2018&ndash;2020<span class="visually-hidden">,</span></span><span class="earlier__sep" aria-hidden="true">/</span><span class="earlier__outcome">Unpublished draft</span></p>
+              <h3 class="earlier__title">Polygon simplification under the Fréchet distance</h3>
+              <p class="earlier__text">Computational geometry. Approximation algorithms that replace a polygon with one of fewer vertices that stays within a given Fréchet distance of it, as a step toward clustering polygons. For a tree-like polygon, the approach simplifies its medial-axis tree with a caterpillar decomposition and rebuilds a simpler polygon, with bicriteria guarantees on size and distance.</p>
+              <p class="earlier__with">With Anastasios (Tasos) Sidiropoulos, one of my advisors at the University of Illinois Chicago, where the work began, and two co-authors.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ PATH -->
+    <section class="section section--tint" id="path" aria-labelledby="path-title">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="section__num" aria-hidden="true">06</p>
           <h2 class="section__title" id="path-title">Path</h2>
         </header>
         <div class="section__body">
@@ -645,9 +675,10 @@
               <p class="stop__role">B.Tech, Computer Science and Engineering</p>
             </li>
             <li class="stop">
-              <p class="stop__years">2012&ndash;2014</p>
+              <p class="stop__years">2012&ndash;2015</p>
               <h3 class="stop__place">IIT Delhi</h3>
               <p class="stop__role">M.Tech, Computer Science and Engineering</p>
+              <p class="stop__note">Then Research Associate in <span class="nowrap">2014&ndash;2015</span>, on approximation algorithms for network design.</p>
             </li>
             <li class="stop">
               <p class="stop__years">2016&ndash;2017</p>
@@ -658,14 +689,14 @@
             <li class="stop">
               <p class="stop__years">2017&ndash;2019</p>
               <h3 class="stop__place">University of Illinois Chicago</h3>
-              <p class="stop__role">M.S., Computer Science</p>
-              <p class="stop__note">Active learning for preference learning, advised by Theja Tulabandhula. Presented at ISAIM 2018 and MMLS 2018.</p>
+              <p class="stop__role">PhD program, Computer Science</p>
+              <p class="stop__note">Advised by Theja Tulabandhula and Anastasios Sidiropoulos. Active learning for preference learning, presented at ISAIM 2018 and MMLS 2018. Transferred to Northeastern in 2019.</p>
             </li>
             <li class="stop stop--now">
               <p class="stop__years">2019&ndash;present</p>
               <h3 class="stop__place">Northeastern University</h3>
               <p class="stop__role">PhD, Computer Science</p>
-              <p class="stop__note">Khoury College of Computer Sciences, Boston. Advised by Javed A.&nbsp;Aslam and Byron C.&nbsp;Wallace.</p>
+              <p class="stop__note">Khoury College of Computer Sciences, Boston. Advised by Ravi Sundaram in <span class="nowrap">2019&ndash;2020</span>, then by Javed A.&nbsp;Aslam, and later also by Byron C.&nbsp;Wallace.</p>
             </li>
           </ol>
         </div>
@@ -673,10 +704,10 @@
     </section>
 
     <!-- ================================================================ ABOUT -->
-    <section class="section section--tint" id="about" aria-labelledby="about-title">
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap section__grid">
         <header class="section__head">
-          <p class="section__num" aria-hidden="true">06</p>
+          <p class="section__num" aria-hidden="true">07</p>
           <h2 class="section__title" id="about-title">About</h2>
         </header>
         <div class="section__body about" data-reveal>
@@ -684,7 +715,7 @@
             <p>I&rsquo;m a PhD candidate in Computer Science at Northeastern University&rsquo;s Khoury College of Computer Sciences, advised by <a href="https://www.ccs.neu.edu/home/jaa/" target="_blank" rel="noopener">Javed A.&nbsp;Aslam<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://byronwallace.com/" target="_blank" rel="noopener">Byron C.&nbsp;Wallace<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
             <p>I study how language models learn and reason when the answer has to be picked from an enormous space of possibilities (thousands of diagnosis codes, legal topics or products), where most labels have only a handful of training examples.</p>
             <p>I work on understanding what happens inside these models (which attention heads actually make a decision) and on using that understanding to make smaller models better: <a href="#plant">PLANT</a> (NeurIPS 2026) plants label-specific attention before fine-tuning, and <a href="#mistill">MISTILL</a> distills not only what a reasoning model writes but where it looks.</p>
-            <p>Before Northeastern, I earned an M.S. at the University of Illinois Chicago, worked as a research engineer at Xerox Research Centre India, and studied computer science at IIT Delhi (M.Tech) and IIT Patna (B.Tech).</p>
+            <p>I began my PhD at the University of Illinois Chicago in 2017 and transferred to Northeastern in 2019. Before that, I worked as a research engineer at Xerox Research Centre India and studied computer science at IIT Delhi (M.Tech) and IIT Patna (B.Tech).</p>
             <!-- TODO(owner): optional paragraph about life outside research. -->
           </div>
           <dl class="facts">
@@ -701,10 +732,10 @@
     <!-- ================================================================ CONTACT
          The address is never written in the HTML: site.js §4 turns the readable form into a button and assembles
          the address on first interaction. -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
+    <section class="section section--tint" id="contact" aria-labelledby="contact-title">
       <div class="wrap section__grid">
         <header class="section__head">
-          <p class="section__num" aria-hidden="true">07</p>
+          <p class="section__num" aria-hidden="true">08</p>
           <h2 class="section__title" id="contact-title">Contact</h2>
         </header>
         <div class="section__body contact" data-reveal>
@@ -986,7 +1017,7 @@
 
   <!-- The other two modules come last: they are deferred anyway, and placed here they do not compete with this page's
        HTML and CSS for a slow connection (site.js, in the <head>, still runs first). -->
-  <script type="module" src="assets/js/field.js?v=2026-12-02"></script>
-  <script type="module" src="assets/js/figures.js?v=2026-12-02"></script>
+  <script type="module" src="assets/js/field.js?v=2026-12-09"></script>
+  <script type="module" src="assets/js/figures.js?v=2026-12-09"></script>
 </body>
 </html>
